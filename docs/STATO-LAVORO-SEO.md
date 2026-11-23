@@ -1,4 +1,7 @@
-# Stato lavoro SEO — 2026-11-19
+# Stato lavoro SEO — aggiornato 2026-11-23 (vedi registro R5)
+
+Ultimo controllo settimanale 23/11: nessuna modifica al sito; legge di Bilancio 2027 non ancora in Gazzetta; letture del sito pubblico bloccate dal permesso WebFetch; nessun dato GSC in `docs/`.
+
 
 ## Completato (preparato e verificato, non pubblicato)
 - Audit del repository e del sito: `AUDIT-SEO-2026-11-19.md`.
