@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import type { ServicePage } from "./services";
 import type { ServiceExperience } from "./service-experience";
+import { availabilityFaq } from "./specialist";
 
 import microHero from "@/assets/images/d-microsabbiatura-hero.jpg";
 import microScheda from "@/assets/images/d-microsabbiatura-scheda.jpg";
@@ -146,7 +147,7 @@ export const altriPages: ServicePage[] = [
     permitsNote:
       "Sui beni culturali qualsiasi intervento, compresa la pulitura, richiede l'autorizzazione della Soprintendenza (art. 21 D.Lgs 42/2004) e il restauro spetta ai restauratori di beni culturali (art. 29). Se l'abrasivo libera polvere di silice valgono le regole sugli agenti cancerogeni del D.Lgs 81/2008 (Allegato XLII). In facciata possono servire titolo edilizio e occupazione di suolo pubblico.",
     faqs: [
-      { q: "Il servizio è già attivo?", a: IN_PREPARAZIONE },
+      availabilityFaq("microsabbiatura", IN_PREPARAZIONE),
       {
         q: "Che cos'è la microsabbiatura?",
         a: "È una pulitura a getto di precisione: pressione bassa, ugelli sottili e abrasivi fini, spesso meno duri del materiale. Permette di togliere croste e depositi da superfici delicate lavorando a piccole aree, con un controllo continuo del risultato.",
@@ -236,7 +237,7 @@ export const altriPages: ServicePage[] = [
     permitsNote:
       "Il ripristino di parti strutturali rientra di norma nella manutenzione straordinaria (DPR 380/2001, art. 3) e può richiedere una CILA o una SCIA (art. 22); in Sicilia vale la L.R. 16/2016 e il titolo lo stabilisce il tecnico. Gli interventi sulle strutture seguono le NTC 2018 e le procedure per le zone sismiche. Su edifici tutelati serve anche la Soprintendenza.",
     faqs: [
-      { q: "Il servizio è già attivo?", a: IN_PREPARAZIONE },
+      availabilityFaq("restauro-tecnico", IN_PREPARAZIONE),
       {
         q: "Cosa fare se si vedono i ferri del balcone?",
         a: "Non sostare sotto il balcone, segnalare il pericolo e far togliere le parti che si staccano; poi far valutare l'elemento da un tecnico. I ferri in vista arrugginiscono in fretta: rimandare allarga il danno e la spesa.",
@@ -324,7 +325,7 @@ export const altriPages: ServicePage[] = [
     permitsNote:
       "Il titolo dipende da cosa si tocca: senza interventi su strutture o prospetti di norma basta una CILA, altrimenti può servire una SCIA (DPR 380/2001, art. 22; in Sicilia L.R. 16/2016, più volte modificata). Lo stabilisce il tecnico con il Comune. Sui beni culturali ogni intervento richiede l'autorizzazione della Soprintendenza (art. 21 D.Lgs 42/2004).",
     faqs: [
-      { q: "Il servizio è già attivo?", a: IN_PREPARAZIONE },
+      availabilityFaq("restauro-conservativo", IN_PREPARAZIONE),
       {
         q: "Che cos'è il restauro e risanamento conservativo?",
         a: "È la categoria di intervento del DPR 380/2001 (art. 3, lettera c) che riunisce i lavori per conservare un edificio e renderlo funzionale rispettandone tipologia, forme e struttura: consolidamento, ripristino e rinnovo di elementi costitutivi, impianti necessari, eliminazione degli elementi estranei.",
@@ -417,7 +418,7 @@ export const altriPages: ServicePage[] = [
     permitsNote:
       "Rifare intonaci e finiture senza toccare la struttura è di norma manutenzione; interventi su parti strutturali possono richiedere un titolo edilizio (DPR 380/2001, art. 3 e 22; in Sicilia L.R. 16/2016), che indica il tecnico. Sui beni culturali serve l'autorizzazione della Soprintendenza (art. 21 D.Lgs 42/2004).",
     faqs: [
-      { q: "Il servizio è già attivo?", a: IN_PREPARAZIONE },
+      availabilityFaq("risanamento-conservazione", IN_PREPARAZIONE),
       {
         q: "Come capire se è umidità di risalita o condensa?",
         a: "La risalita lascia macchie e sali nella parte bassa dei muri, fino a un'altezza abbastanza costante, tutto l'anno. La condensa forma muffa negli angoli e sui muri freddi e peggiora d'inverno. Il dubbio si scioglie con una diagnosi e con misure nella muratura.",
@@ -506,7 +507,7 @@ export const altriPages: ServicePage[] = [
     permitsNote:
       "Mobili, materassi e apparecchi elettrici di casa sono rifiuti urbani (D.Lgs 152/2006, art. 183). Raccolta e trasporto per conto di altri richiedono l'iscrizione all'Albo nazionale gestori ambientali (art. 212) e il formulario di identificazione dei rifiuti (art. 193). Comprando un apparecchio nuovo, il negozio ritira gratis quello vecchio equivalente (D.Lgs 49/2014, art. 11). Noi non trasportiamo né gestiamo rifiuti: lo fa l'impresa.",
     faqs: [
-      { q: "Il servizio è già attivo?", a: IN_PREPARAZIONE },
+      availabilityFaq("sgomberi-smaltimento", IN_PREPARAZIONE),
       {
         q: "Quanto costa svuotare una cantina?",
         a: "Non c'è un prezzo unico: dipende da volume, piano e accesso, da quanto si recupera e da quanto va smaltito. Con qualche foto l'impresa può darti una prima indicazione; il preventivo arriva dopo il sopralluogo o la valutazione delle foto.",
@@ -598,7 +599,7 @@ export const altriPages: ServicePage[] = [
     permitsNote:
       "Occupare la sede stradale senza autorizzazione è sanzionato dal Codice della strada (art. 20). Il contratto di trasporto è regolato dal Codice civile (art. 1678 e seguenti): il trasportatore risponde della perdita e dei danni alle cose trasportate, salvo caso fortuito, natura delle cose o fatto di chi le consegna (art. 1693). Le condizioni dell'impresa vanno lette nel preventivo scritto.",
     faqs: [
-      { q: "Il servizio è già attivo?", a: IN_PREPARAZIONE },
+      availabilityFaq("traslochi", IN_PREPARAZIONE),
       {
         q: "Quanto costa un trasloco a Messina?",
         a: "Non c'è un prezzo unico: dipende da volume, piani, distanza, smontaggi e permessi. Con un inventario e qualche foto o video l'impresa può fare una valutazione; il preventivo definitivo arriva spesso dopo il sopralluogo.",
@@ -643,7 +644,7 @@ export const altriPages: ServicePage[] = [
     cardText: "Prati, siepi, potature e pulizia del giardino, con interventi singoli o periodici e lo smaltimento del verde.",
     title: "Giardinaggio a Messina: cura del verde",
     metaDescription:
-      "Giardinaggio a Messina: manutenzione periodica o interventi singoli, potature, siepi, prati e smaltimento del verde. Chi può farlo per legge. Richiesta gratuita.",
+      "Giardinaggio a Messina: manutenzione periodica o interventi singoli, potature, siepi, prati e smaltimento del verde. Chi può farlo. Richiesta gratuita.",
     h1: "Giardinaggio a Messina: manutenzione di giardini, siepi e prati",
     lead:
       "Un giardino da rimettere in ordine, siepi da regolare, un prato da curare con regolarità: descrivi lo spazio e che cosa serve e cerchiamo un giardiniere della zona, con partita IVA e fattura.",
@@ -687,7 +688,7 @@ export const altriPages: ServicePage[] = [
     permitsNote:
       "La manutenzione del verde per conto di altri è riservata a chi ha i requisiti della L. 154/2016 (art. 12). Le distanze di alberi e siepi dal confine sono fissate dal Codice civile, salvo regolamenti e usi locali (art. 892), e il vicino può chiedere il taglio dei rami che sporgono (art. 896). Gli abbruciamenti di residui vegetali sono vietati nei periodi di massimo rischio di incendio (D.Lgs 152/2006, art. 182).",
     faqs: [
-      { q: "Il servizio è già attivo?", a: IN_PREPARAZIONE },
+      availabilityFaq("giardinaggio", IN_PREPARAZIONE),
       {
         q: "Il giardiniere deve avere un attestato?",
         a: "Per la manutenzione del verde per conto di altri sì: la L. 154/2016 la riserva agli imprenditori agricoli iscritti al registro ufficiale e alle imprese iscritte al registro delle imprese con un attestato di idoneità. Chiedilo prima di affidare il lavoro.",
