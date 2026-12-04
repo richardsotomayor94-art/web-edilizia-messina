@@ -95,12 +95,13 @@ describe("servizi specialistici: modulo", () => {
 describe("servizi specialistici: pubblicazione", () => {
   const pending = specialistPages.filter(isPendingService);
 
-  it("finché sono in preparazione restano fuori da sitemap e catalogo indicizzabile", async () => {
-    expect(Object.values(SPECIALIST_STATUS).every((s) => s === "in_preparazione")).toBe(true);
+  it("le attive entrano in sitemap e catalogo; quelle in preparazione restano fuori", async () => {
+    expect(Object.values(SPECIALIST_STATUS).every((s) => s === "in_preparazione" || s === "attivo")).toBe(true);
     const sitemap = (await import("@/app/sitemap")).default();
-    for (const s of pending) {
-      expect(indexableServicePages).not.toContain(s);
-      expect(sitemap.some((e) => new URL(e.url).pathname === s.path)).toBe(false);
+    for (const s of specialistPages) {
+      const isPending = pending.includes(s);
+      expect(indexableServicePages.includes(s), s.path).toBe(!isPending);
+      expect(sitemap.some((e) => new URL(e.url).pathname === s.path), s.path).toBe(!isPending);
     }
   });
 
@@ -108,7 +109,7 @@ describe("servizi specialistici: pubblicazione", () => {
     for (const s of specialistPages) {
       expect(specialistExperience[s.id]).toBeTruthy();
       expect(allServicePages).toContain(s);
-      expect(s.faqs.some((f) => /attivo/.test(f.q))).toBe(true);
+      expect(s.faqs.some((f) => /attivo|Chi si occupa/.test(f.q))).toBe(true);
     }
   });
 

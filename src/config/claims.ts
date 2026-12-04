@@ -26,7 +26,7 @@ export const AUTHORIZED_CLAIMS: Claim[] = [
   { text: "Le notifiche Telegram non contengono dati personali", basis: "formatTelegramMessage in src/lib/notify.ts (test in tests/notify.test.ts), 2026-11-15." },
   { text: "Partita IVA e fattura sono un requisito, non un controllo documentale nostro", basis: "Chiarimento del proprietario del 2026-11-15: i documenti li mostra l'impresa al cliente." },
   { text: "Immagini illustrative", basis: "IMAGE_NOTE in src/config/media.ts accanto alle fotografie generate." },
-  { text: "Servizi specialistici: raccogliamo richieste di valutazione", basis: "Richiesta del proprietario del 2026-11-15; stato «in preparazione» in src/config/specialist.ts, pagine noindex." },
+  { text: "Servizi specialistici: raccogliamo richieste di valutazione", basis: "Richiesta del proprietario del 2026-11-15; dal 2026-12-04 otto categorie attive in src/config/specialist.ts (sgomberi e smaltimento ancora in preparazione). Il titolare dichiara una persona reale per sopralluogo e telefono; se manca la specialità, la richiesta passa a un'altra impresa." },
 ];
 
 /** Da non usare finché la condizione non è vera. */
@@ -40,7 +40,7 @@ export const PENDING_CLAIMS: (Claim & { requires: string })[] = [
   { text: "Lavori nei cimiteri comunali", basis: "", requires: "Impresa nell'elenco delle imprese autorizzate del Comune di Messina." },
   { text: "Restauro di beni tutelati", basis: "", requires: "Restauratore di beni culturali (art. 29 D.Lgs 42/2004) e autorizzazione della Soprintendenza caso per caso." },
   { text: "Nome e descrizione specifica della tecnica di pulizia a getto", basis: "", requires: "Tecnica confermata dal professionista; BLASTING.confirmed = true." },
-  { text: "Altri servizi disponibili / attivi (traslochi, sgomberi, giardinaggio, restauro tecnico e conservativo, risanamento, microsabbiatura)", basis: "", requires: "Professionisti confermati per categoria e zona; SPECIALIST_STATUS.<categoria> = attivo (migrazione 20261116000001 già applicata il 2026-11-16)." },
+  { text: "Altri servizi disponibili / attivi (traslochi, sgomberi, giardinaggio, restauro tecnico e conservativo, risanamento, microsabbiatura)", basis: "", requires: "Per sgomberi e smaltimento: conferma Albo gestori ambientali. Le altre categorie sono attive dal 2026-12-04 (dichiarazione del titolare)." },
   { text: "Smaltimento autorizzato / gestione rifiuti", basis: "", requires: "Impresa iscritta all'Albo nazionale gestori ambientali, verificata; il modello di intermediazione per gli sgomberi va validato da un legale (D.Lgs 152/2006, art. 212 c.5)." },
   { text: "Giardinieri abilitati", basis: "", requires: "Requisiti della L. 154/2016, art. 12, verificati per ogni professionista." },
 ];

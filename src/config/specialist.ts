@@ -29,15 +29,15 @@ export type NewCategory = (typeof NEW_CATEGORY_VALUES)[number];
 
 /** Stato di ogni servizio extra (chiave = id della landing). Da cambiare in "attivo" solo con dati confermati. */
 export const SPECIALIST_STATUS: Record<"restauro" | NewCategory, SpecialistStatus> = {
-  restauro: "in_preparazione",
-  sabbiatura: "in_preparazione",
-  microsabbiatura: "in_preparazione",
-  traslochi: "in_preparazione",
+  restauro: "attivo",
+  sabbiatura: "attivo",
+  microsabbiatura: "attivo",
+  traslochi: "attivo",
   "sgomberi-smaltimento": "in_preparazione",
-  giardinaggio: "in_preparazione",
-  "restauro-tecnico": "in_preparazione",
-  "restauro-conservativo": "in_preparazione",
-  "risanamento-conservazione": "in_preparazione",
+  giardinaggio: "attivo",
+  "restauro-tecnico": "attivo",
+  "restauro-conservativo": "attivo",
+  "risanamento-conservazione": "attivo",
 };
 
 /** Invito delle landing: lo stesso del resto del sito, il servizio arriva già scelto nel modulo. */
@@ -45,6 +45,15 @@ export const EVALUATION_CTA = "Richiedi un preventivo";
 
 export const isSpecialistLine = (v: string): v is SpecialistLine => v === "restauro" || v === "sabbiatura" || v === "microsabbiatura";
 export const isSpecialistActive = (id: string) => (SPECIALIST_STATUS as Record<string, SpecialistStatus>)[id] === "attivo";
+
+/**
+ * Domanda "stato" in fondo a ogni landing specialistica. Attivo: spiega chi segue la richiesta (solo cose dichiarate dal
+ * titolare, vedi claims.ts); in preparazione: il testo provvisorio della pagina.
+ */
+const ACTIVE_ANSWER =
+  "Il nostro collaboratore a Messina legge la richiesta, la spiega a un'impresa specializzata in quel lavoro e poi sei ricontattato per il sopralluogo e il preventivo. Se per questo servizio non abbiamo un'impresa adatta, la cerchiamo noi; se non la troviamo, te lo diciamo chiaramente.";
+export const availabilityFaq = (id: string, pendingAnswer: string) =>
+  isSpecialistActive(id) ? { q: "Chi si occupa del lavoro?", a: ACTIVE_ANSWER } : { q: "Il servizio è già attivo?", a: pendingAnswer };
 
 /**
  * Tecnica della linea «Sabbiatura e pulizia delle superfici». Tutti i testi leggono da qui.

@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import type { ServicePage } from "./services";
 import type { ServiceExperience } from "./service-experience";
 import { material, media } from "./media";
-import { BLASTING } from "./specialist";
+import { BLASTING, availabilityFaq } from "./specialist";
 import { altriExperience, altriHeroMedia, altriPages } from "./altri-servizi-pages";
 
 import restauroHero from "@/assets/images/d-restauro-hero.jpg";
@@ -111,10 +111,7 @@ const basePages: ServicePage[] = [
     permitsNote:
       "Per una porta o un mobile di casa, non tutelati, di norma non serve alcuna autorizzazione. Sui beni culturali, ad esempio oggetti di enti pubblici o ecclesiastici con più di 70 anni o dichiarati di interesse, ogni intervento richiede l'autorizzazione della Soprintendenza (art. 21 D.Lgs 42/2004) e il restauro spetta ai restauratori di beni culturali (art. 29). In Sicilia la competenza è della Regione, tramite la Soprintendenza BB.CC.AA. di Messina. Nei cimiteri valgono anche il DPR 285/1990 e il regolamento comunale.",
     faqs: [
-      {
-        q: "Il servizio è già attivo?",
-        a: IN_PREPARAZIONE,
-      },
+      availabilityFaq("restauro", IN_PREPARAZIONE),
       {
         q: "Quanto costa pulire una tomba a Messina?",
         a: "Non c'è un prezzo unico: dipende da materiale, dimensioni, stato, tipo di sepoltura e da cosa va fatto oltre alla pulizia. Con qualche foto il professionista può darti una prima indicazione; il preventivo arriva dopo averla vista.",
@@ -163,7 +160,7 @@ const basePages: ServicePage[] = [
     cardText: "Travi in legno, ringhiere, cancelli e muri in pietra: sabbia ad aria compressa, solo dopo una prova sul materiale.",
     title: "Sabbiatura a Messina: pulizia delle superfici",
     metaDescription:
-      "Sabbiatura e pulizia delle superfici a Messina: sabbia ad aria compressa su travi, ferro e muri in pietra. Quando conviene, la prova, la polvere. Richiesta gratuita.",
+      "Sabbiatura a Messina: sabbia ad aria compressa su travi, ferro e muri in pietra. Quando conviene, la prova sul materiale, la polvere. Richiesta gratuita.",
     h1: `${BLASTING.name} a Messina: travi, ferro e pietra`,
     lead:
       "Travi annerite, ringhiere e cancelli arrugginiti, un muro in pietra coperto da vecchie pitture: descrivi superficie e materiale, con qualche foto, e cerchiamo un professionista che esegue sabbiature. Se il metodo è adatto lo decide lui, dopo aver visto il materiale.",
@@ -209,10 +206,7 @@ const basePages: ServicePage[] = [
     permitsNote:
       "Le lavorazioni che espongono a polvere di silice cristallina respirabile, come la sabbiatura con abrasivi silicei, rientrano tra quelle con agenti cancerogeni (D.Lgs 81/2008, Allegato XLII, dal D.Lgs 44/2020): l'impresa deve valutarne il rischio e proteggere lavoratori e vicini. I residui vanno classificati e smaltiti come rifiuti. Sui beni culturali serve l'autorizzazione della Soprintendenza (art. 21 D.Lgs 42/2004); in facciata possono servire titoli edilizi e occupazione di suolo pubblico.",
     faqs: [
-      {
-        q: "Il servizio è già attivo?",
-        a: IN_PREPARAZIONE,
-      },
+      availabilityFaq("sabbiatura", IN_PREPARAZIONE),
       {
         q: "Esiste una sabbiatura che fa meno polvere?",
         a: "Sì, l'idrosabbiatura aggiunge acqua al getto, ma la superficie deve poi asciugare e i materiali porosi assorbono acqua: se il professionista la propone lo indica nella valutazione. Per elementi decorati e superfici di pregio leggi la pagina sulla [microsabbiatura](/microsabbiatura-messina/).",

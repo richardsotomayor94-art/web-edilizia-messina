@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { specialistPages, isPendingService } from "@/config/services";
+import { specialistPages } from "@/config/services";
 import { specialistHeroMedia } from "@/config/specialist-pages";
 import { GROUP_LABELS, groupLabelOf, type CatalogGroup } from "@/config/service-catalog";
 import { CTA_LABEL } from "@/config/site";
@@ -17,10 +17,9 @@ const GROUPS: { id: CatalogGroup; intro: string; cover: string }[] = [
 
 /**
  * Altri servizi in home: un indice in tre gruppi invece di nove schede in fila.
- * Finché sono in preparazione lo diciamo chiaramente: nessuna disponibilità promessa.
+ * Le singole pagine dicono chi segue la richiesta; nessuna disponibilità o prezzo promessi.
  */
 export function SpecialistServices() {
-  const pending = specialistPages.some(isPendingService);
   return (
     <section id="altri-servizi" aria-labelledby="spec-title" className="g-travertino seam-ruler cv-auto scroll-mt-16 relative py-16 lg:py-28">
       <div className="wrap">
@@ -29,9 +28,6 @@ export function SpecialistServices() {
         <p data-reveal className="t-lead mt-4 max-w-2xl text-ink-soft">
           Pulizia delle superfici, restauro e conservazione, traslochi, sgomberi e verde. Stesso metodo: ci descrivi il lavoro e cerchiamo chi lo fa per mestiere.
         </p>
-        {pending && (
-          <p className="t-label mt-5 text-clay-dark">In preparazione · stiamo confermando specialità e zone dei professionisti</p>
-        )}
       </div>
       <div className="wrap mt-10 grid-12 gap-y-14 lg:mt-14">
         {GROUPS.map((g, gi) => {

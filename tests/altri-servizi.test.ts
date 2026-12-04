@@ -21,7 +21,7 @@ const payload = (v: string) =>
     : { ...base, service: v, property_type: "appartamento", square_meters: "50_100" };
 
 describe("le 8 categorie concordate", () => {
-  it("sono esattamente otto, tutte in preparazione", () => {
+  it("sono esattamente otto, con lo stato dichiarato dal titolare", () => {
     expect(NEW_CATEGORY_VALUES).toEqual([
       "sabbiatura",
       "microsabbiatura",
@@ -32,7 +32,8 @@ describe("le 8 categorie concordate", () => {
       "restauro-conservativo",
       "risanamento-conservazione",
     ]);
-    for (const v of NEW_CATEGORY_VALUES) expect(SPECIALIST_STATUS[v]).toBe("in_preparazione");
+    // 2026-12-04: tutte attive tranne sgomberi e smaltimento, in attesa della conferma sull'iscrizione all'Albo gestori ambientali
+    for (const v of NEW_CATEGORY_VALUES) expect(SPECIALIST_STATUS[v]).toBe(v === "sgomberi-smaltimento" ? "in_preparazione" : "attivo");
   });
 
   it.each(NEW_CATEGORY_VALUES.map((v) => [v]))("%s: landing, CTA, modulo, validazione, database, admin e partner", (v) => {
@@ -49,8 +50,8 @@ describe("le 8 categorie concordate", () => {
     expect(specialistExperience[page!.id], "regia della landing").toBeTruthy();
   });
 
-  it("restano fuori da sitemap e catalogo indicizzabile finché sono in preparazione", () => {
-    for (const v of NEW_CATEGORY_VALUES) expect(indexableServicePages.some((p) => p.funnelService === v)).toBe(false);
+  it("entrano in sitemap e catalogo solo se attive; quelle in preparazione restano fuori", () => {
+    for (const v of NEW_CATEGORY_VALUES) expect(indexableServicePages.some((p) => p.funnelService === v), v).toBe(SPECIALIST_STATUS[v] === "attivo");
   });
 
   it("nessuna landing nuova copia title, H1 o descrizione di un'altra", () => {
