@@ -4,6 +4,7 @@ import { CTA_LABEL } from "@/config/site";
 import { SERVICE_OPTIONS } from "@/lib/lead-options";
 import { SPECIALIST_STATUS, isSpecialistLine } from "@/config/specialist";
 import { Icon } from "../Icon";
+import { ContactShortcuts } from "../ContactShortcuts";
 import { TrackedLink } from "../TrackedLink";
 import { STEP_COUNT } from "../HowItWorks";
 
@@ -85,6 +86,7 @@ export function Hero() {
           </div>
           <ProcessDial />
         </div>
+        <ContactShortcuts location="home_hero" className="mt-3 text-white/95 [&_.c-sub]:!text-white/75" />
       </div>
 
       <nav aria-label="Inizia dal lavoro che devi fare" className="hero-strip hidden border-t border-white/25 lg:block">
