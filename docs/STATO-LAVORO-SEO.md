@@ -30,3 +30,10 @@ Attività programmata settimanale (lunedì mattina, ora di Madrid): clona il rep
 - Nessun prezzo, intervallo €/mq o tabella di costo sul sito; non è un dato da chiedere ai partner.
 - Autorizzati: merge su `rebuild/master-2026-11` e deploy delle modifiche SEO utili e coerenti, e invio IndexNow dopo la pubblicazione. Restano esclusi DNS, segreti, database, autenticazione, modulo e servizi a pagamento.
 - GSC, Bing e IndexNow erano già attivi (docs/LANZAMIENTO-2026-11.md); IndexNow: `node scripts/indexnow.mjs https://www.messinacasa360.it e251e6386007e2883fd65d5ad7cecfd5`.
+
+## Decisioni del titolare — 14/12/2026
+- Priorità attuale: posizionare il sito in modo organico (Search Console, contenuti, link interni, citazioni locali). Nessuna scheda Google Business Profile per ora.
+- Google Business Profile: da valutare solo se il collaboratore di Messina aprirà un'attività propria, con i suoi dati reali e gestita da lui (`GBP-ELIGIBILITY.md`).
+- Modello operativo dichiarato: il preventivo lo fa sempre una sola persona di riferimento a Messina (quella del telefono pubblicato), che poi si coordina con gli altri professionisti. I testi pubblici oggi dicono «una sola impresa specializzata»: **da riscrivere dopo conferma della formulazione esatta** (chi fa il sopralluogo, chi fattura e chi esegue; informativa privacy e termini da far rivedere). Nessun testo cambiato finora.
+- Baseline Search Console: `SEO-BASELINE-2026-12-14.md` (612 impressioni, 2 clic, 14 giorni). Prossima lettura con 28 giorni di dati.
+- Pubblicato: pulsanti Chiama e WhatsApp in intestazione e home (PR #4, R6).
