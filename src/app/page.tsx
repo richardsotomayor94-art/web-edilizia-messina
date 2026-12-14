@@ -12,21 +12,21 @@ import { TavLabel } from "@/components/TavLabel";
 // "Ristrutturazioni" resta riservato alla landing dedicata: vedi docs/LOCAL-SEO-EXPANSION.md
 const title = "Preventivi per lavori in casa a Messina";
 const description =
-  "Ristrutturazioni, bagni, cucine, pavimenti, impianti, facciate e terrazzi a Messina: richiesta gratuita, un'impresa specializzata con partita IVA e fattura.";
+  "Ristrutturazioni, bagni, cucine, pavimenti, impianti, facciate e terrazzi a Messina: richiesta gratuita, un unico referente e imprese con partita IVA.";
 
 export const metadata = { ...pageMetadata({ title, description, path: "/" }), title: { absolute: `${title} | ${site.name}` } };
 
 const faqs = [
   {
     q: `Che cos'è ${site.name}?`,
-    a: `${site.name} è un servizio di contatto gratuito: ci racconti il lavoro che serve a casa tua e ti mettiamo in comunicazione con un'impresa specializzata in quel tipo di intervento, a Messina e provincia. Non è un'impresa edile, non esegue lavori e non fa preventivi.`,
+    a: `${site.name} è un servizio di contatto gratuito: ci racconti il lavoro che serve a casa tua e un nostro referente a Messina ti segue: fa il sopralluogo e il preventivo e coordina le imprese specializzate in quel tipo di intervento, a Messina e provincia. Non è un'impresa edile e non esegue direttamente i lavori.`,
   },
   // FAQ del proprietario (2026-11-14), più lavori e zone per chi cerca
   {
     q: "Quanto costa la richiesta?",
-    a: "Niente. Il servizio di contatto è gratuito e senza impegno; paghi solo il lavoro all'impresa, se accetti il suo preventivo.",
+    a: "Niente. Il servizio di contatto è gratuito e senza impegno; paghi solo il lavoro, se accetti il preventivo.",
   },
-  { q: "Chi fa il preventivo?", a: "L'impresa, dopo il sopralluogo. Noi non facciamo preventivi e non abbiamo listini." },
+  { q: "Chi fa il preventivo?", a: "Il nostro referente a Messina, dopo il sopralluogo. Non abbiamo listini: il prezzo dipende dal lavoro." },
   {
     q: "Le imprese rilasciano fattura?",
     a: "Sì, sempre. È il primo requisito per collaborare con noi: solo imprese con partita IVA che emettono regolare fattura, anche per poter usare le detrazioni fiscali quando spettano.",

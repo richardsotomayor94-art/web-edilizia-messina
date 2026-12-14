@@ -86,7 +86,7 @@ export function whatsappMessage(l: ContactLead): string {
   return (
     `Buongiorno ${firstName(l.name)}, la contatto da ${site.name} per la sua richiesta di ${serviceLabel(l.service).toLowerCase()} ` +
     `a ${placeOf(l)}${shortDetail(l)}.${descriptionHint(l)} ` +
-    `Per capire meglio il lavoro e organizzare un sopralluogo con un'impresa specializzata, quando le è comodo sentirci?`
+    `Per capire meglio il lavoro e organizzare un sopralluogo, quando le è comodo sentirci?`
   );
 }
 
@@ -98,7 +98,7 @@ export function emailDraft(l: ContactLead): { subject: string; body: string } {
     "",
     `la contatto da ${site.name} per la richiesta che ci ha inviato: ${serviceLabel(l.service).toLowerCase()} a ${placeOf(l)}${shortDetail(l)}.${descriptionHint(l)}`,
     "",
-    "Per capire meglio il lavoro e organizzare un sopralluogo con un'impresa specializzata della zona, mi può indicare un orario in cui sentirci al telefono?",
+    "Per capire meglio il lavoro e organizzare un sopralluogo, mi può indicare un orario in cui sentirci al telefono?",
     "",
     "Cordiali saluti,",
     site.name,

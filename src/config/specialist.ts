@@ -51,7 +51,7 @@ export const isSpecialistActive = (id: string) => (SPECIALIST_STATUS as Record<s
  * titolare, vedi claims.ts); in preparazione: il testo provvisorio della pagina.
  */
 const ACTIVE_ANSWER =
-  "Il nostro collaboratore a Messina legge la richiesta, la spiega a un'impresa specializzata in quel lavoro e poi sei ricontattato per il sopralluogo e il preventivo. Se per questo servizio non abbiamo un'impresa adatta, la cerchiamo noi; se non la troviamo, te lo diciamo chiaramente.";
+  "Il nostro referente a Messina legge la richiesta e ti ricontatta per il sopralluogo e il preventivo, coordinando un'impresa specializzata in quel lavoro. Se per questo servizio non abbiamo un'impresa adatta, la cerchiamo noi; se non la troviamo, te lo diciamo chiaramente.";
 export const availabilityFaq = (id: string, pendingAnswer: string) =>
   isSpecialistActive(id) ? { q: "Chi si occupa del lavoro?", a: ACTIVE_ANSWER } : { q: "Il servizio è già attivo?", a: pendingAnswer };
 

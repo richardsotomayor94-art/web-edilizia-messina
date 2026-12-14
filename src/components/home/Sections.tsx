@@ -185,11 +185,11 @@ const DO = [
   "Lavoriamo solo con imprese con partita IVA che rilasciano regolare fattura",
   "Specializzate nel lavoro richiesto, con squadre e mezzi propri",
   "Per impianti e lavori strutturali, solo imprese abilitate per quell'intervento",
-  "Prima di passarti il contatto spieghiamo la tua richiesta all'impresa",
+  "Un solo referente a Messina fa il sopralluogo, il preventivo e coordina le imprese",
 ];
 const DONT = [
   "Non siamo un'impresa edile, uno studio tecnico o un servizio ufficiale di alcun marchio",
-  "Non eseguiamo lavori, non facciamo preventivi e non fissiamo prezzi",
+  "Non eseguiamo direttamente i lavori: li fanno imprese specializzate con partita IVA e fattura",
   "Non mandiamo tuttofare, improvvisati o chi non può lasciare fattura",
   "Non vendiamo i tuoi dati per pubblicità",
 ];
