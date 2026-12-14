@@ -12,7 +12,7 @@ export interface Claim {
 export const AUTHORIZED_CLAIMS: Claim[] = [
   { text: "Richiesta gratuita", basis: "Il modulo non prevede pagamenti né costi per chi invia la richiesta." },
   { text: "Senza impegno", basis: "L'utente non firma nulla con la piattaforma e sceglie se accettare un preventivo." },
-  { text: "Una sola impresa specializzata per richiesta", basis: "Scelta del proprietario (2026-11-14). MAX_PARTNERS_PER_LEAD = 1 in area admin; nel database con la migrazione 20261114000001." },
+  { text: "Un unico referente a Messina per richiesta: sopralluogo, preventivo e coordinamento delle imprese", basis: "Dichiarazione del proprietario (2026-12-14): il referente (telefono pubblicato) fa sopralluogo e preventivo; esecuzione e fattura sono delle imprese. MAX_PARTNERS_PER_LEAD = 1 resta in area admin e database (migrazione 20261114000001)." },
   { text: "Non eseguiamo direttamente i lavori", basis: "Modello di intermediazione: Organization, non LocalBusiness né impresa." },
   { text: "Verifichiamo la richiesta", basis: "Controllo di completezza manuale in area admin prima dell'inoltro. Condizione: staff attivo che legge le richieste." },
   // Dichiarazioni operative del proprietario (2026-11-14): «è come lavoriamo»

@@ -24,3 +24,11 @@ Regola del titolare registrata nei documenti; piano contenuti aggiornato (guide 
 - Stato: preparato, verificato (`vitest` 235/235, `eslint` 0 errori). Non pubblicato. Da controllare nell'anteprima Vercel (aspetto della barra con i due pulsanti).
 - Sitemap di produzione letta il 14/12: 32 URL (comprende gli 8 servizi specialistici attivati il 04/12; `sgomberi-smaltimento` resta fuori). `lastmod` delle landing specialistiche: 15-16/11, da riallineare solo se il contenuto cambia.
 - IndexNow: non inviato (la rete dell'ambiente di lavoro non raggiunge il dominio). Da lanciare dopo il deploy: `node scripts/indexnow.mjs https://www.messinacasa360.it e251e6386007e2883fd65d5ad7cecfd5`.
+
+## R7 · 14/12/2026 · Referente unico a Messina (testi pubblici)
+
+- Decisione del titolare (14/12): il preventivo lo fa sempre una sola persona di riferimento a Messina (quella del telefono pubblicato), che fa il sopralluogo e coordina le imprese; le imprese eseguono i lavori ed emettono fattura.
+- Modifica: «una sola impresa specializzata» → «un unico referente a Messina» in home (H1, FAQ, descrizione), «Come funziona», «Chi siamo», pagina di ringraziamento, modulo (barra di fiducia), `llms.txt`, dati strutturati (`Organization`), immagine social, FAQ delle landing e dei servizi specialistici, modelli di messaggio. «Non facciamo preventivi» e «non fa sopralluoghi» rimossi: ora è falso.
+- Non toccato (richiede revisione legale e conferma del titolare): `privacy`, `termini`, `cookie`, testo di consenso del modulo (`LeadWizard`), «Diventa partner» e «Come selezioniamo i professionisti» (dicono ancora «una sola impresa» per richiesta, coerente con l'assegnazione di un'impresa), logica admin e database (`MAX_PARTNERS_PER_LEAD = 1`).
+- Da chiarire: chi firma il contratto d'appalto (ora il sito dice: l'impresa che esegue i lavori; MessinaCasa360 non è parte del contratto) e se il referente agisce a nome proprio o di un'azienda.
+- Stato: preparato, verificato (`vitest` 235/235, `eslint` 0 errori). Non pubblicato.

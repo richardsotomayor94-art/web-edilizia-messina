@@ -26,7 +26,7 @@ function resolveSiteUrl(): string {
 const siteUrl = resolveSiteUrl();
 
 /**
- * Promessa pubblica: ogni richiesta va a UNA sola impresa specializzata (scelta del proprietario,
+ * Promessa pubblica: un unico referente a Messina per richiesta; MAX_PARTNERS_PER_LEAD = 1 impresa assegnata (scelta del proprietario,
  * 2026-11-14). Applicata anche dall'area admin e dal database.
  */
 export const MAX_PARTNERS_PER_LEAD = 1;
@@ -60,9 +60,9 @@ export const site = {
   city: "Messina",
   region: "Sicilia",
   country: "IT",
-  tagline: "Lavori in casa a Messina: una sola richiesta, un'impresa specializzata nel tuo lavoro.",
+  tagline: "Lavori in casa a Messina: una sola richiesta, un unico referente.",
   description:
-    "Servizio di contatto gratuito per ristrutturazioni, bagni, cucine, cartongesso, pittura, impianti, pavimenti, facciate e impermeabilizzazioni a Messina: ci racconti il lavoro e ti mettiamo in comunicazione con un'impresa specializzata, con partita IVA e fattura.",
+    "Servizio di contatto gratuito per ristrutturazioni, bagni, cucine, cartongesso, pittura, impianti, pavimenti, facciate e impermeabilizzazioni a Messina: ci racconti il lavoro e un unico referente a Messina ti segue, coordinando imprese specializzate con partita IVA e fattura.",
   contact: {
     phone,
     whatsapp,

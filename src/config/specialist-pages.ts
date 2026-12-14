@@ -138,7 +138,7 @@ const basePages: ServicePage[] = [
       },
       {
         q: "Chi esegue il lavoro?",
-        a: "Un professionista locale, con partita IVA e fattura, che fa proprio quel tipo di lavoro: noi non eseguiamo lavori e non facciamo preventivi. Distinguiamo chi lavora il marmo da chi lavora il legno, così la richiesta arriva alla persona giusta.",
+        a: "Un professionista locale, con partita IVA e fattura, che fa proprio quel tipo di lavoro: noi non eseguiamo direttamente i lavori; sopralluogo e preventivo li fa il nostro referente a Messina. Distinguiamo chi lavora il marmo da chi lavora il legno, così la richiesta arriva alla persona giusta.",
       },
     ],
     updated: "2026-11-15",

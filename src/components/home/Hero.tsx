@@ -73,7 +73,7 @@ export function Hero() {
             <span className="sr-only">. </span>
           </span>
           <span className="mt-4 block max-w-xl font-display text-[1.65rem] leading-[1.12] tracking-normal text-white/95 lg:mt-6 lg:text-[2.5rem]">
-            Una sola richiesta, un&apos;impresa specializzata nel tuo lavoro.
+            Una sola richiesta, un unico referente a Messina.
           </span>
         </h1>
         <p className="mt-3 max-w-md text-[0.95rem] text-white/85 lg:hidden">Ristrutturazioni, bagni, cucine, impianti, pavimenti, facciate, terrazzi e cappotto termico.</p>

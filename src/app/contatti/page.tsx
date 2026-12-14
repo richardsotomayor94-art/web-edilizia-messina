@@ -6,7 +6,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { ContactAction } from "@/components/ContactAction";
 
 // Description senza promettere un canale in particolare: telefono e WhatsApp compaiono nella pagina solo se configurati.
-const description = `Contatta ${site.name} per lavori in casa a Messina: modulo gratuito e recapiti. Ti mettiamo in contatto con un'impresa, non eseguiamo lavori.`;
+const description = `Contatta ${site.name} per lavori in casa a Messina: modulo gratuito e recapiti. Un referente a Messina ti segue; non eseguiamo direttamente i lavori.`;
 const path = "/contatti/";
 
 export const metadata = pageMetadata({ title: "Contatti e richiesta preventivo a Messina", description, path });

@@ -15,10 +15,10 @@ export const metadata: Metadata = pageMetadata({
 
 // «Barra di fiducia» del proprietario (2026-11-14)
 const reassurance = [
-  { t: "Richiesta gratuita e senza impegno", d: "Paghi solo il lavoro all'impresa, se accetti il suo preventivo." },
+  { t: "Richiesta gratuita e senza impegno", d: "Paghi solo il lavoro, se accetti il preventivo." },
   { t: "Solo imprese con partita IVA e fattura", d: "Anche per poter usare le detrazioni fiscali quando spettano." },
   { t: "Specializzate nel lavoro richiesto", d: `Con squadre e attrezzature proprie, a ${site.city} e provincia.` },
-  { t: "Preventivo dell'impresa prima di qualsiasi intervento", d: "Dopo il sopralluogo. Decidi tu se procedere." },
+  { t: "Preventivo prima di qualsiasi intervento", d: "Lo fa il nostro referente a Messina dopo il sopralluogo. Decidi tu se procedere." },
 ];
 
 export default async function PreventivoPage(props: PageProps<"/preventivo">) {

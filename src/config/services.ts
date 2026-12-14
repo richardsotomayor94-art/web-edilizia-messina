@@ -146,7 +146,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Come trovare un'impresa per ristrutturare un appartamento a Messina?",
-        a: "Descrivi il lavoro (tipo di immobile, metratura, tempi, zona) nel modulo di richiesta preventivo. Cerchiamo un'impresa specializzata in quel lavoro nella tua zona, le spieghiamo la richiesta e ti chiama per il sopralluogo; se non ne abbiamo una, la cerchiamo noi. Chiedi sempre un preventivo scritto e dettagliato.",
+        a: "Descrivi il lavoro (tipo di immobile, metratura, tempi, zona) nel modulo di richiesta preventivo. Un nostro referente a Messina ti chiama per il sopralluogo e coordina un'impresa specializzata in quel lavoro nella tua zona; se non ne abbiamo una, la cerchiamo noi. Chiedi sempre un preventivo scritto e dettagliato.",
       },
       {
         q: "Come si ottiene un prezzo affidabile per ristrutturare?",
@@ -154,7 +154,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Chi fa ristrutturazioni chiavi in mano a Messina?",
-        a: "Imprese edili in grado di coordinare anche impiantisti e finiture. Non tutte lo offrono, e non tutte includono le stesse voci. Se ti interessa questa formula indicalo nei dettagli della richiesta: cerchiamo un'impresa che offra proprio questa formula. MessinaCasa360 non esegue lavori.",
+        a: "Imprese edili in grado di coordinare anche impiantisti e finiture. Non tutte lo offrono, e non tutte includono le stesse voci. Se ti interessa questa formula indicalo nei dettagli della richiesta: cerchiamo un'impresa che offra proprio questa formula. MessinaCasa360 non esegue direttamente i lavori.",
       },
       {
         q: "Serve un sopralluogo prima di un preventivo?",
