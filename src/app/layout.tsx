@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: motionBoot }} />
       </head>
       <body className="min-h-dvh">
-        <Header siteName={site.name} groups={navGroups([...servicePages, ...specialistPages])} darkPaths={darkPaths} />
+        <Header siteName={site.name} groups={navGroups([...servicePages, ...specialistPages])} darkPaths={darkPaths} phoneHref={phoneHref()} whatsappHref={whatsappLink("Ciao, vorrei informazioni per un lavoro a Messina")} demoContacts={site.contact.demo} />
         <main id="contenuto">{children}</main>
         <Footer />
         <StickyCta phoneHref={phoneHref()} whatsappHref={whatsappLink("Ciao, vorrei informazioni per un lavoro a Messina")} demoContacts={site.contact.demo} />

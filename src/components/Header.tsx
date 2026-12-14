@@ -8,6 +8,7 @@ import { Wordmark } from "./Logo";
 import { CTA_LABEL } from "@/config/site";
 import { track } from "@/lib/analytics";
 import type { NavGroup } from "@/config/service-catalog";
+import { ContactAction } from "./ContactAction";
 
 const mainNav = [
   { href: "/come-funziona/", label: "Come funziona" },
@@ -23,7 +24,17 @@ function hasDarkOpening(pathname: string, darkPaths: string[]) {
 /** Piccolo ritardo prima di cambiare gruppo al passaggio del mouse: attraversare la colonna in diagonale non lo cambia. */
 const HOVER_INTENT_MS = 90;
 
-export function Header({ siteName, groups, darkPaths }: { siteName: string; groups: NavGroup[]; darkPaths: string[] }) {
+interface HeaderProps {
+  siteName: string;
+  groups: NavGroup[];
+  darkPaths: string[];
+  /** canali diretti: compaiono solo se configurati (telefono, WhatsApp) */
+  phoneHref?: string;
+  whatsappHref?: string;
+  demoContacts?: boolean;
+}
+
+export function Header({ siteName, groups, darkPaths, phoneHref, whatsappHref, demoContacts = false }: HeaderProps) {
   const pathname = usePathname();
   const currentGroup = groups.find((g) => g.items.some((s) => s.path === pathname));
   const current = currentGroup?.items.find((s) => s.path === pathname);
@@ -214,6 +225,16 @@ export function Header({ siteName, groups, darkPaths }: { siteName: string; grou
                 {n.label}
               </Link>
             ))}
+            {phoneHref && (
+              <ContactAction href={phoneHref} kind="phone" demo={demoContacts} location="header" ariaLabel="Chiama" className="nav-link inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold">
+                <Icon name="phone" size={18} /> Chiama
+              </ContactAction>
+            )}
+            {whatsappHref && (
+              <ContactAction href={whatsappHref} kind="whatsapp" demo={demoContacts} location="header" ariaLabel="Scrivici su WhatsApp" className="nav-link inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold">
+                <Icon name="chat" size={18} /> WhatsApp
+              </ContactAction>
+            )}
             <Link href={ctaHref} className="btn btn-primary !min-h-11 !px-5 !py-2 text-[0.95rem]" onClick={() => track("cta_click", { location: "header" })}>
               {CTA_LABEL}
             </Link>
@@ -273,6 +294,20 @@ export function Header({ siteName, groups, darkPaths }: { siteName: string; grou
                   </li>
                 ))}
               </ul>
+              {(phoneHref || whatsappHref) && (
+                <div className="menu-item mt-5 grid grid-cols-2 gap-3" style={{ "--i": groups.length } as React.CSSProperties}>
+                  {phoneHref && (
+                    <ContactAction href={phoneHref} kind="phone" demo={demoContacts} location="menu_mobile" ariaLabel="Chiama" className="btn btn-secondary w-full">
+                      <Icon name="phone" size={18} /> Chiama
+                    </ContactAction>
+                  )}
+                  {whatsappHref && (
+                    <ContactAction href={whatsappHref} kind="whatsapp" demo={demoContacts} location="menu_mobile" ariaLabel="Scrivici su WhatsApp" className="btn btn-secondary w-full">
+                      <Icon name="chat" size={18} /> WhatsApp
+                    </ContactAction>
+                  )}
+                </div>
+              )}
               <Link href={ctaHref} className="menu-item btn btn-primary mt-auto w-full" style={{ "--i": groups.length + 1 } as React.CSSProperties} onClick={() => track("cta_click", { location: "menu_mobile" })}>
                 {CTA_LABEL} <Icon name="arrow" />
               </Link>

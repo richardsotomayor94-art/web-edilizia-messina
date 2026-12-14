@@ -16,3 +16,11 @@ Non pubblicato, non osservato nei motori. `next build` non eseguito qui (vedi AU
 ## R4 · 20/11/2026 · Regola "nessun prezzo" e pubblicazione
 
 Regola del titolare registrata nei documenti; piano contenuti aggiornato (guide sui criteri di preventivo, senza cifre). PR #1 pubblicata su `rebuild/master-2026-11` per autorizzazione del titolare.
+
+## R6 · 14/12/2026 · Contatto diretto visibile (telefono e WhatsApp)
+
+- Problema: il numero era configurato in produzione ma compariva solo nel piè di pagina, in `/contatti/`, nella barra mobile e nelle landing; accanto al pulsante «Richiedi un preventivo» dell'intestazione e dell'apertura della home non c'era nessun canale rapido.
+- Modifica: pulsanti «Chiama» e «WhatsApp» nell'intestazione (desktop e menu mobile) e riga «Preferisci parlarne?» nell'apertura della home. Compaiono solo se telefono e WhatsApp sono configurati; con recapiti di prova mostrano l'avviso, come prima. Nessun numero scritto nel codice. File: `src/app/layout.tsx`, `src/components/Header.tsx`, `src/components/home/Hero.tsx`.
+- Stato: preparato, verificato (`vitest` 235/235, `eslint` 0 errori). Non pubblicato. Da controllare nell'anteprima Vercel (aspetto della barra con i due pulsanti).
+- Sitemap di produzione letta il 14/12: 32 URL (comprende gli 8 servizi specialistici attivati il 04/12; `sgomberi-smaltimento` resta fuori). `lastmod` delle landing specialistiche: 15-16/11, da riallineare solo se il contenuto cambia.
+- IndexNow: non inviato (la rete dell'ambiente di lavoro non raggiunge il dominio). Da lanciare dopo il deploy: `node scripts/indexnow.mjs https://www.messinacasa360.it e251e6386007e2883fd65d5ad7cecfd5`.
