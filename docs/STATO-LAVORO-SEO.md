@@ -37,3 +37,10 @@ Attività programmata settimanale (lunedì mattina, ora di Madrid): clona il rep
 - Modello operativo dichiarato: il preventivo lo fa sempre una sola persona di riferimento a Messina (quella del telefono pubblicato), che poi si coordina con gli altri professionisti. I testi pubblici oggi dicono «una sola impresa specializzata»: **da riscrivere dopo conferma della formulazione esatta** (chi fa il sopralluogo, chi fattura e chi esegue; informativa privacy e termini da far rivedere). Nessun testo cambiato finora.
 - Baseline Search Console: `SEO-BASELINE-2026-12-14.md` (612 impressioni, 2 clic, 14 giorni). Prossima lettura con 28 giorni di dati.
 - Pubblicato: pulsanti Chiama e WhatsApp in intestazione e home (PR #4, R6).
+
+## Osservato il 28/12/2026
+- Sito: 32 URL della sitemap con 200, `index`, canonical corretto, un solo H1. Nessun errore runtime negli ultimi 7 giorni.
+- Search Console 14-28/12: 545 impressioni, 7 clic (30/11-14/12: 612 e 2). Le pagine con posizione migliore sono le guide; le landing principali restano a pagina 2-5.
+- Bilancio 2027: approvata dalla Camera il 22/12/2026, manca il Senato. Guida bonus da aggiornare solo dopo la Gazzetta Ufficiale (regola).
+- Attività settimanale: risultava disattivata dal 24/11.
+- In attesa del titolare: PR #5 (testi «unico referente»).

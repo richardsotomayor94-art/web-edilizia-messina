@@ -255,6 +255,10 @@ export const servicePages: ServicePage[] = [
         a: "Non esiste un prezzo unico: dipende da metratura, rifacimento di impianti e scarichi, spostamento dei sanitari e materiali. Per un importo affidabile servono un sopralluogo e un preventivo scritto voce per voce. Nella [guida sul costo del bagno](/guide/costo-rifacimento-bagno-messina/) spieghiamo le voci che fanno il prezzo.",
       },
       {
+        q: "Conviene rifare bagno e cucina insieme?",
+        a: "Spesso sì, se gli impianti sono datati o i due ambienti sono vicini: demolizioni, impianti e smaltimento si organizzano in un solo cantiere. Bisogna però prevedere come usare la casa durante i lavori. Indica entrambi nella richiesta e vedi anche la [ristrutturazione della cucina](/ristrutturazione-cucina-messina/).",
+      },
+      {
         q: "Quanto tempo serve per rifare un bagno?",
         a: "Dipende dall'entità dei lavori: una semplice sostituzione di sanitari richiede pochi giorni, un rifacimento completo con impianti richiede di più. Chiedi sempre un cronoprogramma scritto insieme al preventivo.",
       },
@@ -271,7 +275,7 @@ export const servicePages: ServicePage[] = [
         a: "In alcuni casi sì: il piatto doccia si installa nello spazio della vasca riducendo le demolizioni. Restano da verificare posizione e pendenza dello scarico e l'impermeabilizzazione della zona, che il professionista valuta al sopralluogo.",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2026-12-28",
     sources: [
       { label: "DM 37/2008, impianti negli edifici", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.sviluppo.economico:decreto:2008-01-22;37" },
       { label: "L.R. Sicilia 16/2016, testo coordinato", href: "https://www.regione.sicilia.it/system/files/2025-04/lr%2016_2016%20agg%2028%20feb%202025.pdf" },
@@ -668,6 +672,10 @@ export const servicePages: ServicePage[] = [
         a: "Spesso sì, se il pavimento esistente è ben ancorato e planare e se lo spessore aggiuntivo è compatibile con porte e soglie. Un posatore lo verifica al sopralluogo.",
       },
       {
+        q: "Cosa serve per la posa di grandi formati a Messina?",
+        a: "Le lastre e le piastrelle di grande formato chiedono un fondo molto piano e asciutto, di norma la doppia spalmatura del collante, fughe adeguate e sistemi livellanti. Contano anche il trasporto e la movimentazione: scale strette, piano alto senza ascensore e tagli vanno valutati al sopralluogo. Indica nella richiesta il formato e lo spessore, se li hai già scelti.",
+      },
+      {
         q: "Quale pavimento scegliere per una casa al mare?",
         a: "Il gres porcellanato resiste bene a umidità, sabbia e salsedine; il parquet richiede più attenzione negli ambienti umidi. Chiedi consiglio al posatore in base all'uso degli ambienti.",
       },
@@ -684,7 +692,7 @@ export const servicePages: ServicePage[] = [
         a: "Solo se l'impermeabilizzazione sotto è integra e non ci sono infiltrazioni al piano di sotto. Se il terrazzo copre un'abitazione, conviene farla verificare prima: rifarla dopo significa demolire il pavimento nuovo. Vedi l'[impermeabilizzazione del terrazzo](/impermeabilizzazione-terrazzi-messina/).",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2026-12-28",
     sources: [
       { label: "DPR 380/2001, Testo unico dell'edilizia", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380" },
       { label: "L.R. Sicilia 16/2016, testo coordinato", href: "https://www.regione.sicilia.it/system/files/2025-04/lr%2016_2016%20agg%2028%20feb%202025.pdf" },
@@ -932,6 +940,10 @@ export const servicePages: ServicePage[] = [
         a: "Dipende dall'edificio. Con inverni miti il risparmio sul riscaldamento è minore che al Nord, ma il cappotto riduce il calore estivo, la muffa sulle pareti fredde e le dispersioni dei pilastri. Un tecnico valuta muri, esposizione e impianti prima di decidere.",
       },
       {
+        q: "Come si svolge la posa del cappotto termico?",
+        a: "Prima si controllano e si preparano le pareti, poi si incollano i pannelli e si fissano con i tasselli quando il sistema li prevede. Seguono la rasatura armata con la rete, la cura di spigoli, davanzali e zoccolatura e la finitura colorata. Le fasi hanno tempi di asciugatura da rispettare e dipendono dal meteo: chiedi un cronoprogramma scritto.",
+      },
+      {
         q: "Meglio cappotto interno o esterno?",
         a: "L'esterno di solito funziona meglio perché avvolge anche pilastri e travi senza togliere spazio, ma richiede ponteggio e, in condominio, l'assemblea. L'interno è utile quando la facciata non si può toccare o si interviene in un solo appartamento, con attenzione alla condensa.",
       },
@@ -948,7 +960,7 @@ export const servicePages: ServicePage[] = [
         a: "Gli interventi di isolamento possono rientrare nelle detrazioni per il recupero edilizio e il risparmio energetico, con requisiti e aliquote che cambiano nel tempo. Leggi la nostra [guida sui bonus](/guide/bonus-ristrutturazione-2026/) e verifica con il commercialista prima di firmare.",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2026-12-28",
     sources: [
       { label: "Codice civile, art. 1120", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1120" },
       { label: "DPR 412/1993, zone climatiche", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1993-08-26;412" },
