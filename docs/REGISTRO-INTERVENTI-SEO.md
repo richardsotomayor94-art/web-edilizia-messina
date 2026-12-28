@@ -24,3 +24,11 @@ Regola del titolare registrata nei documenti; piano contenuti aggiornato (guide 
 - Stato: preparato, verificato (`vitest` 235/235, `eslint` 0 errori). Non pubblicato. Da controllare nell'anteprima Vercel (aspetto della barra con i due pulsanti).
 - Sitemap di produzione letta il 14/12: 32 URL (comprende gli 8 servizi specialistici attivati il 04/12; `sgomberi-smaltimento` resta fuori). `lastmod` delle landing specialistiche: 15-16/11, da riallineare solo se il contenuto cambia.
 - IndexNow: non inviato (la rete dell'ambiente di lavoro non raggiunge il dominio). Da lanciare dopo il deploy: `node scripts/indexnow.mjs https://www.messinacasa360.it e251e6386007e2883fd65d5ad7cecfd5`.
+
+## R8 · 28/12/2026 · Link interni guide → landing, indice guide, tre FAQ
+
+- Evidenza (Search Console 14-28/12, 15 giorni, dati parziali): 545 impressioni, 7 clic, posizione media per pagina quasi sempre 8-50. Per «ristrutturazione casa a messina», «ristrutturazioni appartamenti a messina» e simili Google mostra `/guide/` (pos. 20-27), non `/ristrutturazioni-messina/`. Le guide su costi e scelta dell'impresa non avevano link testuali alle landing.
+- Modifiche: title, H1 e description di `/guide/` senza la query commerciale; link testuali da quattro guide e dall'indice verso `/ristrutturazioni-messina/`, `/ristrutturazione-bagno-messina/` e `/ristrutturazione-cucina-messina/`; FAQ su posa di grandi formati (17 impr., pos. 12), bagno e cucina insieme (14 impr., pos. 17), posa del cappotto (9 impr., pos. 13).
+- Rimosse dalla guida bagno le cifre di terzi e il link a Cronoshare e Money.it (regola «nessun prezzo», R4).
+- Correzione: R6 (pulsanti Chiama e WhatsApp) risultava pubblicato, ma il deploy del 14/12 era solo un'anteprima. In produzione fino al 28/12 c'era il commit `72143da` del 04/12. **Il merge su `rebuild/master-2026-11` non pubblica da solo: serve un deploy con target production e un controllo di `data-dpl-id` sul sito.**
+- Verificato: `vitest` 236/236, `eslint` 0 errori.
