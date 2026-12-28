@@ -47,7 +47,7 @@ export default function ScegliereImpresaGuide() {
           <li>Cosa è escluso: pratiche edilizie, smaltimento, ponteggi, IVA.</li>
           <li>Durata prevista e condizioni di validità dell&apos;offerta.</li>
         </ul>
-        <p>Per confrontare i prezzi leggi <Link href="/guide/costo-ristrutturazione-casa-messina/">quali voci fanno il costo di una ristrutturazione</Link>.</p>
+        <p>Per confrontare i prezzi leggi <Link href="/guide/costo-ristrutturazione-casa-messina/">quali voci fanno il costo di una ristrutturazione</Link>; per vedere cosa comprende il lavoro vai a <Link href="/ristrutturazioni-messina/">ristrutturazioni a Messina</Link>.</p>
 
         <h2>Cosa scrivere nel contratto</h2>
         <ul>

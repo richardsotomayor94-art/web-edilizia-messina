@@ -4,14 +4,14 @@ import { pageMetadata } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 
 const path = "/guide/";
-const title = "Guide su ristrutturazioni a Messina";
-const description = "Guide pratiche per chi deve ristrutturare casa a Messina: da cosa dipendono i costi, bonus fiscali 2026, quando serve la CILA.";
+const title = "Guide ai lavori in casa: costi, CILA, bonus";
+const description = "Guide pratiche prima di iniziare i lavori in casa: da cosa dipendono i costi, bonus fiscali, quando serve la CILA e come scegliere l'impresa.";
 export const metadata = pageMetadata({ title, description, path });
 
 export default function GuideIndex() {
   return (
-    <ContentPage title="Guide per ristrutturare casa a Messina" description={description} path={path} pageType="CollectionPage" crumbs={[{ name: "Home", path: "/" }, { name: "Guide", path }]}
-      intro={<p>Poche guide, aggiornate e con fonti, per arrivare preparati al sopralluogo.</p>}>
+    <ContentPage title="Guide ai lavori in casa: costi, pratiche e bonus" description={description} path={path} pageType="CollectionPage" crumbs={[{ name: "Home", path: "/" }, { name: "Guide", path }]}
+      intro={<p>Poche guide, aggiornate e con fonti, per arrivare preparati al sopralluogo. Cerchi già chi fa i lavori? Vai alla pagina <Link href="/ristrutturazioni-messina/">ristrutturazioni a Messina</Link>.</p>}>
       <ul className="not-prose border-b border-stone">
         {guides.map((g) => (
           <li key={g.path} className="border-t border-stone">

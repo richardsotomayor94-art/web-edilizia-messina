@@ -8,7 +8,7 @@ import { material } from "@/config/media";
 const path = "/guide/costo-rifacimento-bagno-messina/";
 const title = "Quanto costa rifare un bagno a Messina: le voci che fanno il prezzo";
 const description = "Quanto costa rifare un bagno a Messina dipende da impianti, metratura e materiali: le voci di costo, finiture o rifacimento completo e come confrontare i preventivi.";
-const updated = "2026-11-09";
+const updated = "2026-12-28";
 export const metadata = pageMetadata({ title: "Quanto costa rifare un bagno a Messina", description, path, ogType: "article" });
 
 const faqs = [
@@ -26,9 +26,8 @@ export default function CostoBagnoGuide() {
         intro={<p><strong>In breve:</strong> il costo di un bagno dipende soprattutto da quanto intervieni su impianti e scarichi, poi da metratura e materiali. Un importo affidabile arriva solo dopo un sopralluogo.</p>}>
         <h2>Perché non esiste un prezzo unico</h2>
         <p>
-          Online si trovano cifre molto diverse. <a href="https://www.cronoshare.it/blog/quanto-costa-rifare-il-bagno/" rel="noopener">Cronoshare</a> indica
-          una media nazionale tra 3.000 e 10.000 € (articolo del gennaio 2026), <a href="https://www.money.it/quanto-costa-rifare-un-bagno-i-costi-della-ristrutturazione" rel="noopener">Money.it</a> tra
-          800 e 1.200 € al metro quadro (marzo 2025).
+          Online si trovano cifre molto diverse, a volte per bagno e a volte al metro quadro: spesso non dicono se comprendono
+          impianti, smaltimento, sanitari e IVA.
         </p>
         <p>
           Sono stime nazionali, non riferite a Messina, e non descrivono lo stesso lavoro: usale per orientarti, non per decidere.
@@ -65,6 +64,14 @@ export default function CostoBagnoGuide() {
           <li>Il clima umido della costa rende importante una buona ventilazione: se il bagno è cieco, valuta un aspiratore.</li>
           <li>Piano alto senza ascensore, cassoni su area pubblica e accessi in ZTL sono voci da chiarire nel preventivo. Vedi <Link href="/guide/lavori-casa-messina-verifiche-zona/">cosa controllare zona per zona</Link>.</li>
         </ul>
+
+        <h2>Se rifai anche la cucina</h2>
+        <p>
+          Bagno e cucina condividono spesso impianti e scarichi: se devi rifarli entrambi, dillo subito nella richiesta, così il
+          sopralluogo e il preventivo li considerano insieme. Trovi cosa comprende ciascun lavoro nelle pagine{" "}
+          <Link href="/ristrutturazione-bagno-messina/">ristrutturazione bagno a Messina</Link> e{" "}
+          <Link href="/ristrutturazione-cucina-messina/">ristrutturazione cucina a Messina</Link>.
+        </p>
 
         <h2>Come ottenere preventivi confrontabili</h2>
         <ol>

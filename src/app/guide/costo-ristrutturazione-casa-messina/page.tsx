@@ -8,7 +8,7 @@ import { material, media } from "@/config/media";
 const path = "/guide/costo-ristrutturazione-casa-messina/";
 const title = "Quanto costa ristrutturare casa a Messina: le voci che fanno il prezzo";
 const description = "Da cosa dipende il costo di una ristrutturazione a Messina, perché i prezzi al metro quadro online non bastano e come confrontare i preventivi.";
-const updated = "2026-11-09";
+const updated = "2026-12-28";
 export const metadata = pageMetadata({ title: "Costo ristrutturazione casa a Messina", description, path, ogType: "article" });
 
 const faqs = [
@@ -29,6 +29,11 @@ export default function CostoGuide() {
           lavori diversi (solo finiture oppure anche impianti, infissi e pratiche) e non tiene conto dello stato di partenza
           dell&apos;immobile. Preferiamo spiegarti le voci che determinano il costo reale: sono le stesse che un professionista
           valuterà al sopralluogo.
+        </p>
+
+        <p>
+          Cosa comprende il lavoro, dall&apos;appartamento da rinnovare al chiavi in mano, è spiegato nella pagina{" "}
+          <Link href="/ristrutturazioni-messina/">ristrutturazione casa a Messina</Link>.
         </p>
 
         <h2>Le voci che fanno il prezzo</h2>
