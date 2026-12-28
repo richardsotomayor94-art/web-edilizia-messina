@@ -32,3 +32,12 @@ Regola del titolare registrata nei documenti; piano contenuti aggiornato (guide 
 - Rimosse dalla guida bagno le cifre di terzi e il link a Cronoshare e Money.it (regola «nessun prezzo», R4).
 - Correzione: R6 (pulsanti Chiama e WhatsApp) risultava pubblicato, ma il deploy del 14/12 era solo un'anteprima. In produzione fino al 28/12 c'era il commit `72143da` del 04/12. **Il merge su `rebuild/master-2026-11` non pubblica da solo: serve un deploy con target production e un controllo di `data-dpl-id` sul sito.**
 - Verificato: `vitest` 236/236, `eslint` 0 errori.
+
+## R9 · 28/12/2026 · Conversione: avviso cookie, modulo in tre schermate, contatti diretti
+
+- Richiesta del titolare: più contatti dalle visite. Osservato in produzione a 375 px: l'avviso cookie copriva «Richiedi un preventivo» nella prima schermata di home, landing e modulo.
+- Avviso cookie: compare dopo lo scorrimento e mai su `/preventivo/`. Finché non c'è una scelta Google Analytics resta spento; «Rifiuta» e «Accetta» hanno lo stesso peso.
+- Modulo: da 7 a 3 schermate (2 da una landing); servizi specialistici da 10 a 7. Nessun campo eliminato: zona, CAP, foto, note, budget ed email sono in un riquadro facoltativo. API, database, consenso e antispam invariati.
+- Barra mobile: «Chiama», «WhatsApp» e «Preventivo» con testo. Telefono e WhatsApp anche in `/preventivo/`.
+- In GA4 `quote_step` ora ha i passi `service`, `work`, `contact`: non confrontare con i numeri precedenti.
+- Verificato: `vitest` 237/237, `eslint` 0 errori, percorso mobile completo in locale con invio simulato.

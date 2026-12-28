@@ -56,6 +56,22 @@ export function ChoiceGroup({
   );
 }
 
+/** Scelta compatta: più domande nella stessa schermata, senza avanzamento automatico. */
+export function PillGroup({ name, labelledBy, options, value, onChoose, error }: { name: string; labelledBy: string; options: readonly { value: string; label: string }[]; value: string; onChoose: (v: string) => void; error?: string }) {
+  return (
+    <div>
+      <div role="group" aria-labelledby={labelledBy} aria-describedby={error ? `e-${name}` : undefined} className="flex flex-wrap gap-2">
+        {options.map((o, i) => (
+          <button key={o.value} id={i === 0 ? `f-${name}` : undefined} type="button" aria-pressed={value === o.value} onClick={() => onChoose(o.value)} className={`pill ${value === o.value ? "pill-on" : ""}`}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      {error && <FieldError id={`e-${name}`}>{error}</FieldError>}
+    </div>
+  );
+}
+
 export function Field({
   id,
   label,

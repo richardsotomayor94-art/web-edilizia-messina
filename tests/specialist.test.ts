@@ -80,7 +80,7 @@ describe("servizi specialistici: richiesta", () => {
 
 describe("servizi specialistici: modulo", () => {
   it("il percorso specialistico chiede oggetto, materiale e intervento e finisce con i contatti", () => {
-    expect(stepsFor("restauro").map((s) => s.key)).toEqual(["service", "object", "material", "condition", "intervention", "dimensions", "timeline", "where", "details", "contact"]);
+    expect(stepsFor("restauro").map((s) => s.key)).toEqual(["service", "object", "material", "condition", "intervention", "dimensions", "contact"]);
     expect(stepsFor("bagno")).toBe(WIZARD_STEPS);
     expect(SPECIALIST_STEPS.at(-1)?.key).toBe("contact");
   });

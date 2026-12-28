@@ -14,7 +14,7 @@ import { Num, Title } from "../service/Band";
 const FACTS = [
   { big: "0 €", label: "per chi chiede il preventivo" },
   { big: "1", label: "impresa specializzata per richiesta" },
-  { big: "7", label: "passaggi, circa due minuti" },
+  { big: "3", label: "schermate per inviare la richiesta" },
 ];
 
 export function Manifesto() {

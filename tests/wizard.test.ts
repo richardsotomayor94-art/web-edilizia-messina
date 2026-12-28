@@ -11,13 +11,19 @@ describe("wizard", () => {
   });
 
   it("riporta allo step giusto un errore del server", () => {
-    expect(WIZARD_STEPS[stepIndexOfField("postal_code")].key).toBe("where");
-    expect(WIZARD_STEPS[stepIndexOfField("budget_range")].key).toBe("details");
+    expect(WIZARD_STEPS[stepIndexOfField("postal_code")].key).toBe("contact");
+    expect(WIZARD_STEPS[stepIndexOfField("budget_range")].key).toBe("contact");
     expect(stepIndexOfField("inesistente")).toBe(-1);
   });
 
   it("i dettagli sono sempre facoltativi", () => {
-    expect(validateWizardStep("details", EMPTY_WIZARD)).toEqual({});
+    expect(validateWizardStep("contact", contact)).toEqual({});
+  });
+
+  it("il modulo standard ha tre schermate e tutte le domande obbligatorie", () => {
+    expect(WIZARD_STEPS.map((s) => s.key)).toEqual(["service", "work", "contact"]);
+    expect(Object.keys(validateWizardStep("work", EMPTY_WIZARD))).toEqual(["property_type", "square_meters", "timeline"]);
+    expect(validateWizardStep("contact", { ...contact, city: "" })).toHaveProperty("city");
   });
 
   it("richiede il consenso privacy per inviare", () => {
@@ -37,7 +43,7 @@ describe("wizard", () => {
   });
 
   it("controlla il CAP solo se indicato", () => {
-    expect(validateWizardStep("where", { ...EMPTY_WIZARD, postal_code: "981" })).toHaveProperty("postal_code");
-    expect(validateWizardStep("where", EMPTY_WIZARD)).toEqual({});
+    expect(validateWizardStep("contact", { ...contact, postal_code: "981" })).toHaveProperty("postal_code");
+    expect(validateWizardStep("contact", contact)).toEqual({});
   });
 });
