@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
 import { pageMetadata } from "@/lib/seo";
+import { ContactShortcuts } from "@/components/ContactShortcuts";
 import { LeadWizard } from "@/components/LeadWizard";
 import { ServiceMotif } from "@/components/service/Motif";
 
@@ -46,7 +47,8 @@ export default async function PreventivoPage(props: PageProps<"/preventivo">) {
       <div className="g-travertino seam-ruler relative lg:px-[clamp(2rem,5vw,6rem)] lg:py-14">
         <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-5 lg:p-0">
           <h1 className="t-h1 !text-[clamp(2.6rem,4.6vw,4.25rem)]">Richiedi un <em>preventivo</em></h1>
-          <p className="mt-1 text-ink-soft">Rispondi a poche domande, ci vogliono un paio di minuti.</p>
+          <p className="mt-1 text-ink-soft">Poche domande, gratis e senza impegno.</p>
+          <ContactShortcuts location="preventivo" className="mt-1" />
           <div className="mt-4">
             <LeadWizard initialService={servizio} turnstileSiteKey={site.turnstileSiteKey} demo={site.demoMode} />
           </div>

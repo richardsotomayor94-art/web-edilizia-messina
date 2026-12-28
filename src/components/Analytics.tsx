@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { captureAttribution } from "@/lib/attribution";
 
 const CONSENT_KEY = "mc360_consent_v1";
@@ -41,6 +42,17 @@ function disableGa(id: string) {
  */
 export function Analytics({ ga4Id }: { ga4Id?: string }) {
   const [choice, setChoice] = useState<"unknown" | "granted" | "denied" | "pending">("pending");
+  const pathname = usePathname() ?? "/";
+  const [visible, setVisible] = useState(false);
+
+  // Senza scelta GA4 resta spento: l'avviso può aspettare lo scorrimento e non copre l'invito principale
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.6) setVisible(true);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     captureAttribution();
@@ -61,12 +73,16 @@ export function Analytics({ ga4Id }: { ga4Id?: string }) {
     } else if (c === "denied") {
       disableGa(ga4Id);
     }
-    const reopen = () => setChoice("unknown");
+    const reopen = () => {
+      setVisible(true);
+      setChoice("unknown");
+    };
     window.addEventListener("mc360:open-consent", reopen);
     return () => window.removeEventListener("mc360:open-consent", reopen);
   }, [ga4Id]);
 
-  if (!ga4Id || choice !== "unknown") return null;
+  // Mai sopra il modulo di richiesta
+  if (!ga4Id || choice !== "unknown" || !visible || pathname.startsWith("/preventivo")) return null;
 
   const decide = (v: "granted" | "denied") => {
     try {
@@ -89,21 +105,20 @@ export function Analytics({ ga4Id }: { ga4Id?: string }) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-title"
-      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-xl rounded-[var(--radius-card)] border border-stone bg-white p-4 shadow-xl lg:bottom-4"
+      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-xl rounded-[var(--radius-card)] border border-stone bg-white p-3 shadow-xl sm:p-4 lg:bottom-4"
     >
       <h2 id="consent-title" className="font-sans text-base font-bold">
         Statistiche anonime
       </h2>
       <p className="mt-1 text-sm text-ink-soft">
-        Usiamo cookie tecnici necessari al funzionamento. Con il tuo consenso useremmo anche Google Analytics per capire quali
-        pagine sono utili. Puoi cambiare idea in qualsiasi momento dalla <Link href="/cookie/" className="underline">cookie policy</Link>.
+        Usiamo cookie tecnici. Con il tuo consenso anche Google Analytics, per capire quali pagine sono utili. Puoi cambiare idea dalla <Link href="/cookie/" className="underline">cookie policy</Link>.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className="btn btn-secondary !min-h-10 flex-1" onClick={() => decide("denied")}>
           Rifiuta
         </button>
         <button type="button" className="btn btn-sea !min-h-10 flex-1" onClick={() => decide("granted")}>
-          Accetta statistiche
+          Accetta
         </button>
       </div>
     </div>

@@ -54,17 +54,17 @@ export function StickyCta({ phoneHref, whatsappHref, demoContacts = false }: Pro
     >
       <div className="mx-auto flex max-w-md gap-2">
         {phoneHref && (
-          <ContactAction href={phoneHref} kind="phone" demo={demoContacts} location="sticky" ariaLabel="Chiama" className="btn btn-secondary !min-h-12 !px-4">
-            <Icon name="phone" size={18} />
+          <ContactAction href={phoneHref} kind="phone" demo={demoContacts} location="sticky" className="btn btn-secondary !min-h-12 flex-1 !gap-1.5 !px-2 !text-[0.95rem]">
+            <Icon name="phone" size={18} /> Chiama
           </ContactAction>
         )}
         {whatsappHref && (
-          <ContactAction href={whatsappHref} kind="whatsapp" demo={demoContacts} location="sticky" ariaLabel="Scrivici su WhatsApp" className="btn btn-secondary !min-h-12 !px-4">
-            <Icon name="chat" size={18} />
+          <ContactAction href={whatsappHref} kind="whatsapp" demo={demoContacts} location="sticky" className="btn btn-secondary !min-h-12 flex-1 !gap-1.5 !px-2 !text-[0.95rem]">
+            <Icon name="chat" size={18} /> WhatsApp
           </ContactAction>
         )}
-        <Link href={href} onClick={() => track("cta_click", { location: "sticky" })} className="btn btn-primary !min-h-12 flex-1">
-          {CTA_LABEL}
+        <Link href={href} onClick={() => track("cta_click", { location: "sticky" })} aria-label={CTA_LABEL} className="btn btn-primary !min-h-12 flex-1 !px-2 !text-[0.95rem]">
+          Preventivo
         </Link>
       </div>
     </aside>

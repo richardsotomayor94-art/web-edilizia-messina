@@ -20,7 +20,7 @@ import {
 import { readAttribution } from "@/lib/attribution";
 import { track } from "@/lib/analytics";
 import { uploadLeadFiles, prepareFile, type PreparedFile } from "@/lib/upload-client";
-import { EMPTY_WIZARD, SERVER_FIELD_ALIASES, stepsFor, stepIndexOfField, validateWizardStep, type WizardData } from "@/lib/wizard";
+import { EMPTY_WIZARD, OPTIONAL_FIELDS, SERVER_FIELD_ALIASES, stepsFor, stepIndexOfField, validateWizardStep, workLabel, type WizardData } from "@/lib/wizard";
 import {
   BURIAL_ACCESS_OPTIONS,
   CONDITION_OPTIONS,
@@ -34,7 +34,7 @@ import {
   type SpecialistLine,
 } from "@/config/specialist";
 import { Icon, type IconName } from "./Icon";
-import { ChoiceGroup, Field, FieldError } from "./wizard/parts";
+import { ChoiceGroup, Field, FieldError, PillGroup } from "./wizard/parts";
 import { ProgressRing } from "./wizard/ProgressRing";
 import { capMessage, checkCap } from "@/config/areas";
 
@@ -97,8 +97,8 @@ const SERVICE_ICONS: Record<string, IconName> = {
   "sgomberi-smaltimento": "box",
   giardinaggio: "leaf",
 };
-/** 3: aggiunti i campi dei servizi specialistici */
-const DRAFT_VERSION = 3;
+/** 4: modulo ridotto a tre schermate */
+const DRAFT_VERSION = 4;
 const TITLE_ID = "wizard-title";
 const TAP_GUARD_MS = 250; // ignora il secondo tocco di un doppio tap sullo step successivo
 
@@ -135,6 +135,7 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
   const [fileMsg, setFileMsg] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "uploading" | "error">("idle");
   const [serverError, setServerError] = useState("");
+  const [optionalOpen, setOptionalOpen] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const startedAt = useRef(0);
   const started = useRef(false);
@@ -252,6 +253,8 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
     const e = validateWizardStep(current.key, data);
     setErrors(e);
     const first = Object.keys(e)[0];
+    // Un errore in un campo facoltativo deve essere visibile: si apre il riquadro
+    if (Object.keys(e).some((k) => OPTIONAL_FIELDS.includes(k))) setOptionalOpen(true);
     if (first) requestAnimationFrame(() => document.getElementById(`f-${first}`)?.focus());
     return !first;
   };
@@ -388,6 +391,7 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
         const fields = json.fields ? Object.fromEntries(Object.entries(json.fields).map(([k, v]) => [SERVER_FIELD_ALIASES[k] ?? k, v])) : undefined;
         const idx = fields ? stepIndexOfField(Object.keys(fields)[0], data.service) : -1;
         if (fields) setErrors(fields);
+        if (fields && Object.keys(fields).some((k) => OPTIONAL_FIELDS.includes(k))) setOptionalOpen(true);
         setStatus("error");
         setServerError(demo ? DEMO_NOTICE : (json.error !== "validation" || idx >= 0) && SERVER_ERRORS[json.error ?? ""] || GENERIC_SEND_ERROR);
         if (idx >= 0 && idx !== step) setStep(idx);
@@ -454,9 +458,6 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
   const capNote = capMessage(checkCap(data.postal_code));
   const TAP: Partial<Record<string, string>> = {
     service: data.service,
-    property: data.property_type,
-    size: data.square_meters,
-    timeline: data.timeline,
     object: data.object_type,
     material: data.material,
     condition: data.condition,
@@ -464,8 +465,13 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
   };
   const isTapStep = current.key in TAP;
   const tapValue = TAP[current.key];
+  const timelineField = (
+    <div>
+      <h3 id="w-timeline" className="mb-2 font-sans text-base font-semibold">{workLabel(data.service, "timeline")}</h3>
+      <PillGroup name="timeline" labelledBy="w-timeline" options={TIMELINE_OPTIONS} value={data.timeline} onChoose={(v) => set("timeline", v)} error={errors.timeline} />
+    </div>
+  );
   const funerary = isFunerary(data.service, data.object_type);
-  const hasDetails = !!(data.budget_range || data.description.trim() || files.length);
   // Con il servizio già scelto dalla landing il primo passo non si vede: non va contato
   const skip = validInitial && step > 0 ? 1 : 0;
   const shownStep = step + 1 - skip;
@@ -531,9 +537,19 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
               </div>
             </div>
           )}
-          {current.key === "property" && <ChoiceGroup name="property_type" labelledBy={TITLE_ID} options={PROPERTY_OPTIONS} value={data.property_type} onChoose={(v) => choose("property_type", v)} error={errors.property_type} />}
-          {current.key === "size" && <ChoiceGroup name="square_meters" labelledBy={TITLE_ID} options={SIZE_OPTIONS} value={data.square_meters} onChoose={(v) => choose("square_meters", v)} error={errors.square_meters} />}
-          {current.key === "timeline" && <ChoiceGroup name="timeline" labelledBy={TITLE_ID} options={TIMELINE_OPTIONS} value={data.timeline} onChoose={(v) => choose("timeline", v)} error={errors.timeline} columns={1} />}
+          {current.key === "work" && (
+            <div className="space-y-6">
+              <div>
+                <h3 id="w-property" className="mb-2 font-sans text-base font-semibold">{workLabel(data.service, "property")}</h3>
+                <PillGroup name="property_type" labelledBy="w-property" options={PROPERTY_OPTIONS} value={data.property_type} onChoose={(v) => set("property_type", v)} error={errors.property_type} />
+              </div>
+              <div>
+                <h3 id="w-size" className="mb-2 font-sans text-base font-semibold">{workLabel(data.service, "size")}</h3>
+                <PillGroup name="square_meters" labelledBy="w-size" options={SIZE_OPTIONS} value={data.square_meters} onChoose={(v) => set("square_meters", v)} error={errors.square_meters} />
+              </div>
+              {timelineField}
+            </div>
+          )}
 
           {line && current.key === "object" && <ChoiceGroup name="object_type" labelledBy={TITLE_ID} options={OBJECT_OPTIONS[line].map((o) => ({ ...o, wide: !!o.hint || o.label.length > 22 }))} value={data.object_type} onChoose={(v) => choose("object_type", v)} error={errors.object_type} />}
           {line && current.key === "material" && (
@@ -568,12 +584,24 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
                 <h3 id="dim-move" className="mb-2 text-sm font-semibold">Si può spostare o portare in laboratorio?</h3>
                 <ChoiceGroup name="movable" labelledBy="dim-move" options={MOVABLE_OPTIONS} value={data.movable} onChoose={(v) => set("movable", v)} error={errors.movable} columns={1} />
               </div>
+              {timelineField}
             </div>
           )}
 
-          {current.key === "where" && (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="city" label="Comune" error={errors.city} className="sm:col-span-2">
+          {current.key === "contact" && (
+            <div className="space-y-4">
+              {demo && (
+                <p className="border-l-2 border-clay bg-sand p-3 text-sm font-medium">{DEMO_NOTICE} Non inserire dati reali.</p>
+              )}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field id="name" label="Nome" error={errors.name}>
+                  <input id="f-name" autoComplete="given-name" enterKeyHint="next" value={data.name} onChange={(e) => set("name", e.target.value)} className="input" maxLength={120} aria-invalid={!!errors.name} aria-describedby={errors.name ? "e-name" : undefined} />
+                </Field>
+                <Field id="phone" label="Telefono" error={errors.phone}>
+                  <input id="f-phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" value={data.phone} onChange={(e) => set("phone", e.target.value)} className="input" maxLength={30} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "e-phone" : "phone-note"} />
+                  <p id="phone-note" className="mt-1 text-xs text-muted">Lo vedono solo il nostro staff e l&apos;impresa che prende in carico la richiesta.</p>
+                </Field>
+              <Field id="city" label={workLabel(data.service, "city")} error={errors.city}>
                 <input id="f-city" list="city-list" autoComplete="address-level2" enterKeyHint="next" value={data.city} onChange={(e) => set("city", e.target.value)} className="input" aria-invalid={!!errors.city} aria-describedby={errors.city ? "e-city" : undefined} />
                 <datalist id="city-list">
                   {CITY_SUGGESTIONS.map((c) => (
@@ -581,56 +609,28 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
                   ))}
                 </datalist>
               </Field>
-              <Field id="zone" label="Zona o quartiere" hint="facoltativo">
-                <input id="f-zone" list="zone-list" enterKeyHint="next" value={data.zone} onChange={(e) => set("zone", e.target.value)} className="input" maxLength={120} />
-                <datalist id="zone-list">
-                  {ZONE_SUGGESTIONS.map((z) => (
-                    <option key={z} value={z} />
+              </div>
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold">Come preferisci essere contattato?</legend>
+                <div className="flex flex-wrap gap-2">
+                  {CONTACT_PREF_OPTIONS.map((o) => (
+                    <label key={o.value} className={`pill ${data.preferred_contact === o.value ? "pill-on" : ""}`}>
+                      <input type="radio" name="preferred_contact" value={o.value} checked={data.preferred_contact === o.value} onChange={() => set("preferred_contact", o.value)} className="sr-only" />
+                      {o.label}
+                    </label>
                   ))}
-                </datalist>
-              </Field>
-              <Field id="postal_code" label="CAP" hint="facoltativo" error={errors.postal_code}>
-                <input id="f-postal_code" inputMode="numeric" autoComplete="postal-code" enterKeyHint="next" maxLength={5} value={data.postal_code} onChange={(e) => set("postal_code", e.target.value.replace(/\D/g, ""))} className="input" aria-invalid={!!errors.postal_code} aria-describedby={errors.postal_code ? "e-postal_code" : capNote ? "cap-note" : undefined} />
-                {capNote && (
-                  <p id="cap-note" role="status" className="mt-1 text-xs text-muted">
-                    {capNote}
+                </div>
+              </fieldset>
+              <details open={optionalOpen || !!line} onToggle={(e) => setOptionalOpen(e.currentTarget.open)} className="border border-stone bg-white px-4 py-1">
+                <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-semibold">
+                  <Icon name="camera" size={18} /> Aggiungi foto o dettagli <span className="font-normal text-muted">(facoltativo)</span>
+                </summary>
+                <div className="space-y-5 pb-4 pt-2">
+                  <p className="text-sm text-muted">
+                    {line
+                      ? "Molto utile: una foto d'insieme e una da vicino del punto rovinato bastano per una prima valutazione."
+                      : "Con qualche foto il professionista capisce meglio il lavoro. Se preferisci, ce lo racconti al telefono."}
                   </p>
-                )}
-              </Field>
-              {funerary && (
-                <>
-                  <Field id="cemetery" label="Cimitero" hint="facoltativo" error={errors.cemetery} className="sm:col-span-2">
-                    <input id="f-cemetery" enterKeyHint="next" maxLength={120} placeholder="es. Gran Camposanto" value={data.cemetery} onChange={(e) => set("cemetery", e.target.value)} className="input" aria-invalid={!!errors.cemetery} aria-describedby="cemetery-note" />
-                    <p id="cemetery-note" className="mt-1 text-xs text-muted">Bastano il cimitero e il tipo di sepoltura: non indicare nomi o dati dei defunti.</p>
-                  </Field>
-                  <fieldset className="sm:col-span-2">
-                    <legend className="mb-2 text-sm font-semibold">Tipo di sepoltura <span className="font-normal text-muted">(facoltativo)</span></legend>
-                    <div className="flex flex-wrap gap-2">
-                      {BURIAL_ACCESS_OPTIONS.map((o) => (
-                        <label key={o.value} className={`pill ${data.access === o.value ? "pill-on" : ""}`}>
-                          <input type="radio" name="access" value={o.value} checked={data.access === o.value} onChange={() => set("access", o.value)} className="sr-only" />
-                          {o.label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                </>
-              )}
-              <p className="text-sm text-muted sm:col-span-2">
-                {funerary
-                  ? "Per lavorare in un cimitero di solito servono il consenso del titolare della concessione e le regole del cimitero: il professionista ti dirà cosa serve."
-                  : "Non serve l'indirizzo esatto: lo concorderai direttamente con il professionista."}
-              </p>
-            </div>
-          )}
-
-          {current.key === "details" && (
-            <div className="space-y-5">
-              <p className="-mt-1 text-sm text-muted">
-                {line
-                  ? "Facoltativo ma molto utile: una foto d'insieme e una da vicino del punto rovinato bastano per una prima valutazione."
-                  : "Tutto facoltativo: se vuoi, passa pure avanti. Con qualche foto il professionista capisce meglio il lavoro."}
-              </p>
               <div>
                 <p className="text-sm font-semibold">Foto o planimetria</p>
                 <label className="mt-1 flex min-h-14 cursor-pointer items-center justify-center gap-2 border border-dashed border-ink/50 px-4 py-3 text-sm font-semibold focus-within:border-ink hover:border-ink">
@@ -685,38 +685,52 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
                   ))}
                 </div>
               </fieldset>}
-            </div>
-          )}
-
-          {current.key === "contact" && (
-            <div className="space-y-4">
-              {demo && (
-                <p className="border-l-2 border-clay bg-sand p-3 text-sm font-medium">{DEMO_NOTICE} Non inserire dati reali.</p>
-              )}
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field id="name" label="Nome" error={errors.name}>
-                  <input id="f-name" autoComplete="given-name" enterKeyHint="next" value={data.name} onChange={(e) => set("name", e.target.value)} className="input" maxLength={120} aria-invalid={!!errors.name} aria-describedby={errors.name ? "e-name" : undefined} />
-                </Field>
-                <Field id="phone" label="Telefono" error={errors.phone}>
-                  <input id="f-phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" value={data.phone} onChange={(e) => set("phone", e.target.value)} className="input" maxLength={30} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "e-phone" : "phone-note"} />
-                  <p id="phone-note" className="mt-1 text-xs text-muted">Lo vedono solo il nostro staff e l&apos;impresa che prende in carico la richiesta.</p>
-                </Field>
-                <Field id="email" label="Email" hint="facoltativa" error={errors.email} className="sm:col-span-2">
+              <Field id="zone" label="Zona o quartiere" hint="facoltativo">
+                <input id="f-zone" list="zone-list" enterKeyHint="next" value={data.zone} onChange={(e) => set("zone", e.target.value)} className="input" maxLength={120} />
+                <datalist id="zone-list">
+                  {ZONE_SUGGESTIONS.map((z) => (
+                    <option key={z} value={z} />
+                  ))}
+                </datalist>
+              </Field>
+              <Field id="postal_code" label="CAP" hint="facoltativo" error={errors.postal_code}>
+                <input id="f-postal_code" inputMode="numeric" autoComplete="postal-code" enterKeyHint="next" maxLength={5} value={data.postal_code} onChange={(e) => set("postal_code", e.target.value.replace(/\D/g, ""))} className="input" aria-invalid={!!errors.postal_code} aria-describedby={errors.postal_code ? "e-postal_code" : capNote ? "cap-note" : undefined} />
+                {capNote && (
+                  <p id="cap-note" role="status" className="mt-1 text-xs text-muted">
+                    {capNote}
+                  </p>
+                )}
+              </Field>
+              {funerary && (
+                <>
+                  <Field id="cemetery" label="Cimitero" hint="facoltativo" error={errors.cemetery} className="sm:col-span-2">
+                    <input id="f-cemetery" enterKeyHint="next" maxLength={120} placeholder="es. Gran Camposanto" value={data.cemetery} onChange={(e) => set("cemetery", e.target.value)} className="input" aria-invalid={!!errors.cemetery} aria-describedby="cemetery-note" />
+                    <p id="cemetery-note" className="mt-1 text-xs text-muted">Bastano il cimitero e il tipo di sepoltura: non indicare nomi o dati dei defunti.</p>
+                  </Field>
+                  <fieldset className="sm:col-span-2">
+                    <legend className="mb-2 text-sm font-semibold">Tipo di sepoltura <span className="font-normal text-muted">(facoltativo)</span></legend>
+                    <div className="flex flex-wrap gap-2">
+                      {BURIAL_ACCESS_OPTIONS.map((o) => (
+                        <label key={o.value} className={`pill ${data.access === o.value ? "pill-on" : ""}`}>
+                          <input type="radio" name="access" value={o.value} checked={data.access === o.value} onChange={() => set("access", o.value)} className="sr-only" />
+                          {o.label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                </>
+              )}
+              <p className="text-sm text-muted sm:col-span-2">
+                {funerary
+                  ? "Per lavorare in un cimitero di solito servono il consenso del titolare della concessione e le regole del cimitero: il professionista ti dirà cosa serve."
+                  : "Non serve l'indirizzo esatto: lo concorderai direttamente con il professionista."}
+              </p>
+              </div>
+                <Field id="email" label="Email" hint="facoltativa" error={errors.email}>
                   <input id="f-email" type="email" autoComplete="email" enterKeyHint="next" value={data.email} onChange={(e) => set("email", e.target.value)} className="input" maxLength={254} aria-invalid={!!errors.email} aria-describedby={errors.email ? "e-email" : "email-note"} />
                   <p id="email-note" className="mt-1 text-xs text-muted">Ti contattiamo per telefono o WhatsApp. L&apos;email serve solo se più avanti l&apos;impresa deve inviarti un documento, come il preventivo.</p>
                 </Field>
-              </div>
-              <fieldset>
-                <legend className="mb-2 text-sm font-semibold">Come preferisci essere contattato?</legend>
-                <div className="flex flex-wrap gap-2">
-                  {CONTACT_PREF_OPTIONS.map((o) => (
-                    <label key={o.value} className={`pill ${data.preferred_contact === o.value ? "pill-on" : ""}`}>
-                      <input type="radio" name="preferred_contact" value={o.value} checked={data.preferred_contact === o.value} onChange={() => set("preferred_contact", o.value)} className="sr-only" />
-                      {o.label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
               <label className="flex min-h-11 items-center gap-2 text-sm">
                 <input type="checkbox" checked={data.whatsapp_different} onChange={(e) => set("whatsapp_different", e.target.checked)} className="h-5 w-5 accent-[var(--color-sea)]" />
                 Il mio numero WhatsApp è diverso
@@ -726,6 +740,9 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
                   <input id="f-whatsapp" type="tel" inputMode="tel" value={data.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} className="input" maxLength={30} aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? "e-whatsapp" : undefined} />
                 </Field>
               )}
+
+                </div>
+              </details>
 
               <details className="bg-sand px-4 py-1 text-sm">
                 <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Rivedi la tua richiesta</summary>
@@ -775,7 +792,7 @@ export function LeadWizard({ initialService, turnstileSiteKey, demo = false }: {
               </button>
             ) : (
               <button type="submit" className="btn btn-sea w-full">
-                {current.key === "details" && !hasDetails ? "Salta e continua" : "Avanti"} <Icon name="arrow" />
+                Avanti <Icon name="arrow" />
               </button>
             )}
           </div>
