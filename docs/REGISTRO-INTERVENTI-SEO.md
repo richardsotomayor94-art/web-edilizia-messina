@@ -25,6 +25,7 @@ Regola del titolare registrata nei documenti; piano contenuti aggiornato (guide 
 - Sitemap di produzione letta il 14/12: 32 URL (comprende gli 8 servizi specialistici attivati il 04/12; `sgomberi-smaltimento` resta fuori). `lastmod` delle landing specialistiche: 15-16/11, da riallineare solo se il contenuto cambia.
 - IndexNow: non inviato (la rete dell'ambiente di lavoro non raggiunge il dominio). Da lanciare dopo il deploy: `node scripts/indexnow.mjs https://www.messinacasa360.it e251e6386007e2883fd65d5ad7cecfd5`.
 
+
 ## R7 · 14/12/2026 · Referente unico a Messina (testi pubblici)
 
 - Decisione del titolare (14/12): il preventivo lo fa sempre una sola persona di riferimento a Messina (quella del telefono pubblicato), che fa il sopralluogo e coordina le imprese; le imprese eseguono i lavori ed emettono fattura.
@@ -32,3 +33,11 @@ Regola del titolare registrata nei documenti; piano contenuti aggiornato (guide 
 - Non toccato (richiede revisione legale e conferma del titolare): `privacy`, `termini`, `cookie`, testo di consenso del modulo (`LeadWizard`), «Diventa partner» e «Come selezioniamo i professionisti» (dicono ancora «una sola impresa» per richiesta, coerente con l'assegnazione di un'impresa), logica admin e database (`MAX_PARTNERS_PER_LEAD = 1`).
 - Da chiarire: chi firma il contratto d'appalto (ora il sito dice: l'impresa che esegue i lavori; MessinaCasa360 non è parte del contratto) e se il referente agisce a nome proprio o di un'azienda.
 - Stato: preparato, verificato (`vitest` 235/235, `eslint` 0 errori). Non pubblicato.
+
+## R8 · 28/12/2026 · Link interni guide → landing, indice guide, tre FAQ
+
+- Evidenza (Search Console 14-28/12, 15 giorni, dati parziali): 545 impressioni, 7 clic, posizione media per pagina quasi sempre 8-50. Per «ristrutturazione casa a messina», «ristrutturazioni appartamenti a messina» e simili Google mostra `/guide/` (pos. 20-27), non `/ristrutturazioni-messina/`. Le guide su costi e scelta dell'impresa non avevano link testuali alle landing.
+- Modifiche: title, H1 e description di `/guide/` senza la query commerciale; link testuali da quattro guide e dall'indice verso `/ristrutturazioni-messina/`, `/ristrutturazione-bagno-messina/` e `/ristrutturazione-cucina-messina/`; FAQ su posa di grandi formati (17 impr., pos. 12), bagno e cucina insieme (14 impr., pos. 17), posa del cappotto (9 impr., pos. 13).
+- Rimosse dalla guida bagno le cifre di terzi e il link a Cronoshare e Money.it (regola «nessun prezzo», R4).
+- Correzione: R6 (pulsanti Chiama e WhatsApp) risultava pubblicato, ma il deploy del 14/12 era solo un'anteprima. In produzione fino al 28/12 c'era il commit `72143da` del 04/12. **Il merge su `rebuild/master-2026-11` non pubblica da solo: serve un deploy con target production e un controllo di `data-dpl-id` sul sito.**
+- Verificato: `vitest` 236/236, `eslint` 0 errori.

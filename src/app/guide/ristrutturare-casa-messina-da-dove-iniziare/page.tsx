@@ -59,7 +59,8 @@ export default function DaDoveIniziareGuide() {
         <h2>Chiedi preventivi confrontabili</h2>
         <p>
           Descrivi il lavoro nello stesso modo a tutti e chiedi un computo voce per voce. Per un importo affidabile serve un sopralluogo:
-          una cifra data senza vedere la casa resta una stima. Puoi partire da una sola <Link href="/preventivo/">richiesta di preventivo</Link>.
+          una cifra data senza vedere la casa resta una stima. Puoi partire da una sola <Link href="/preventivo/">richiesta di preventivo</Link>
+          oppure vedere prima cosa comprende una <Link href="/ristrutturazioni-messina/">ristrutturazione completa a Messina</Link>.
         </p>
 
         <h2>Scegli l&apos;impresa e metti tutto per iscritto</h2>
