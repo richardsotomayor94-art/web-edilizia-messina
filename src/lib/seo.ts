@@ -89,7 +89,7 @@ export function organizationNode() {
     url: absoluteUrl("/"),
     logo: logoNode(),
     description:
-      "Servizio di contatto gratuito per ristrutturazioni e lavori in casa a Messina e provincia: mette in comunicazione chi ha bisogno di un lavoro con un'impresa locale specializzata in quell'intervento, con partita IVA e fattura. Non esegue lavori e non fa preventivi.",
+      "Servizio di contatto gratuito per ristrutturazioni e lavori in casa a Messina e provincia: un referente a Messina segue chi ha bisogno di un lavoro, fa il sopralluogo e il preventivo e coordina imprese locali specializzate in quell'intervento, con partita IVA e fattura. Non esegue direttamente i lavori.",
     areaServed: areaServed(),
     knowsAbout: ["Ristrutturazioni", "Cartongesso", "Ristrutturazione bagno", "Impianti", "Pavimenti", "Pittura edile", "Facciate", "Impermeabilizzazioni", "Cappotto termico"],
     hasOfferCatalog: { "@id": ids.catalog() },

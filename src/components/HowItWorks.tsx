@@ -3,8 +3,8 @@ import { Num } from "./service/Band";
 /** Testo del proprietario (2026-11-14). «Ci chiami» tornerà quando ci sarà un numero reale. */
 const steps = [
   { t: "Ci scrivi", d: "Con il modulo ci dici che lavoro ti serve, dove e, se puoi, ci mandi una foto." },
-  { t: "Cerchiamo l'impresa giusta", d: "Contattiamo un'impresa che esegue proprio quel tipo di lavoro nella tua zona. Se per quel settore non ne abbiamo una, la cerchiamo noi per te." },
-  { t: "Ti chiama l'impresa", d: "Fissa con te il sopralluogo, ti fa il preventivo e decidi tu se procedere. Lavoro, fattura e garanzia sono suoi." },
+  { t: "Ti chiama il referente", d: "Il nostro referente a Messina legge la richiesta e ti chiama per capire il lavoro e fissare il sopralluogo. Se per quel settore non abbiamo un'impresa, la cerchiamo noi." },
+  { t: "Sopralluogo e preventivo", d: "Il referente vede il lavoro, ti fa il preventivo e coordina le imprese specializzate. Decidi tu se procedere; lavori, fattura e garanzia sono delle imprese." },
 ];
 export const STEP_COUNT = steps.length;
 

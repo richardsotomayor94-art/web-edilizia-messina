@@ -16,7 +16,7 @@ const faqs = [
   { q: "Quali documenti chiedere a un'impresa edile?", a: "Visura camerale aggiornata, DURC in corso di validità e copertura assicurativa di responsabilità civile. Per gli impianti, l'abilitazione ai sensi del DM 37/2008." },
   { q: "Quanti preventivi conviene chiedere?", a: "Almeno due o tre, sulla stessa descrizione del lavoro e dopo un sopralluogo, così che siano confrontabili voce per voce." },
   { q: "Serve un contratto scritto per una ristrutturazione?", a: "È fortemente consigliato: deve indicare lavori, prezzo, tempi, pagamenti e cosa succede in caso di ritardi o difetti. Un preventivo firmato è meglio di un accordo a voce, ma un contratto completo tutela di più." },
-  { q: `MessinaCasa360 è un'impresa edile?`, a: "No. È un servizio di contatto gratuito: ti mette in comunicazione con un'impresa specializzata nel lavoro che ti serve, con partita IVA e fattura. Il contratto lo firmi direttamente con l'impresa." },
+  { q: `MessinaCasa360 è un'impresa edile?`, a: "No. È un servizio di contatto gratuito: un nostro referente a Messina ti segue dal sopralluogo al preventivo e coordina imprese specializzate, con partita IVA e fattura. Il contratto lo firmi direttamente con l'impresa." },
 ];
 
 export default function ScegliereImpresaGuide() {

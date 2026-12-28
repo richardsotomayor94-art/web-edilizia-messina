@@ -12,8 +12,8 @@ export const metadata: Metadata = pageMetadata({
 
 const NEXT_STEPS = [
   "Leggiamo la richiesta: potremmo contattarti per un chiarimento.",
-  "Cerchiamo un'impresa che esegue proprio quel lavoro nella tua zona e le spieghiamo la richiesta. Se non ne abbiamo una, la cerchiamo noi.",
-  "Ti chiama l'impresa: fissa con te il sopralluogo e ti fa il preventivo.",
+  "Il nostro referente a Messina individua le imprese specializzate in quel lavoro nella tua zona. Se non ne abbiamo una, la cerchiamo noi.",
+  "Ti chiama il nostro referente: fissa con te il sopralluogo e ti fa il preventivo.",
   "Decidi tu se procedere. Lavoro, fattura e garanzia sono dell'impresa.",
 ];
 

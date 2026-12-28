@@ -13,12 +13,12 @@ const path = "/come-funziona/";
 export const metadata = pageMetadata({ title: "Come funziona: richiesta e preventivo", description, path });
 
 const faqs = [
-  { q: "Quante imprese mi contatteranno?", a: "Una: l'impresa specializzata in quel lavoro nella tua zona. Se per quel settore non ne abbiamo una, la cerchiamo noi; se non la troviamo, te lo diciamo chiaramente." },
-  { q: "Serve un sopralluogo prima di un preventivo?", a: "Per un preventivo affidabile sì: solo vedendo l'immobile si valutano impianti, massetti, accessi e condizioni reali. Una cifra data senza sopralluogo è una stima. Lo fa l'impresa che ti contatta: chiedile prima se è gratuito." },
-  { q: "Chi può fare un sopralluogo per una ristrutturazione a Messina?", a: "L'impresa o l'artigiano che dovrà eseguire i lavori. Se servono pratiche edilizie o interventi sulle strutture, serve anche un tecnico abilitato. MessinaCasa360 non fa sopralluoghi: ti mette in contatto con l'impresa." },
-  { q: "Devo pagare per inviare una richiesta?", a: "No. Inviare una richiesta è gratuito e senza impegno. Paghi solo il lavoro all'impresa, se accetti il suo preventivo." },
-  { q: "Con chi firmo il contratto per i lavori?", a: "Direttamente con l'impresa che ti contatta. Noi non eseguiamo lavori e non siamo parte del contratto d'appalto." },
-  { q: "Posso annullare la richiesta?", a: "Sì. Scrivici in qualsiasi momento e chiederemo all'impresa di non contattarti più; puoi anche chiedere la cancellazione dei tuoi dati." },
+  { q: "Chi mi contatterà?", a: "Una sola persona: il nostro referente a Messina, che fa il sopralluogo e il preventivo e coordina le imprese specializzate in quel lavoro. Se per quel settore non abbiamo un'impresa, la cerchiamo noi; se non la troviamo, te lo diciamo chiaramente." },
+  { q: "Serve un sopralluogo prima di un preventivo?", a: "Per un preventivo affidabile sì: solo vedendo l'immobile si valutano impianti, massetti, accessi e condizioni reali. Una cifra data senza sopralluogo è una stima. Lo fa il nostro referente: chiedigli prima se è gratuito." },
+  { q: "Chi può fare un sopralluogo per una ristrutturazione a Messina?", a: "Da noi lo fa il nostro referente a Messina. Se servono pratiche edilizie o interventi sulle strutture, serve anche un tecnico abilitato." },
+  { q: "Devo pagare per inviare una richiesta?", a: "No. Inviare una richiesta è gratuito e senza impegno. Paghi solo il lavoro, se accetti il preventivo." },
+  { q: "Con chi firmo il contratto per i lavori?", a: "Con l'impresa che esegue i lavori. Noi non eseguiamo direttamente i lavori e non siamo parte del contratto d'appalto." },
+  { q: "Posso annullare la richiesta?", a: "Sì. Scrivici in qualsiasi momento e chiederemo di non contattarti più; puoi anche chiedere la cancellazione dei tuoi dati." },
 ];
 
 export default function ComeFunzionaPage() {
@@ -43,23 +43,23 @@ export default function ComeFunzionaPage() {
           Con il modulo ci dici che lavoro ti serve, dove e, se puoi, ci mandi una foto. Il modulo guidato ti chiede anche
           l&apos;immobile, la metratura e le tempistiche. Foto e planimetrie sono conservate in uno spazio riservato, non pubblico.
         </p>
-        <h2>2. Cerchiamo l&apos;impresa giusta</h2>
+        <h2>2. Ti chiama il referente</h2>
         <p>
-          Contattiamo un&apos;impresa che esegue proprio quel tipo di lavoro nella tua zona e le spieghiamo la tua richiesta, così
-          quando ti chiama sa già di cosa si tratta. Inoltriamo i dati come previsto dall&apos;
-          <Link href="/privacy/">informativa privacy</Link>. Se per quel settore non ne abbiamo una, la cerchiamo noi per te; se
-          non la troviamo, te lo diciamo chiaramente.
+          Il nostro referente a Messina legge la tua richiesta, ti chiama e individua le imprese specializzate in quel tipo di
+          lavoro nella tua zona. I dati sono trattati come previsto dall&apos;
+          <Link href="/privacy/">informativa privacy</Link>. Se per quel settore non abbiamo un&apos;impresa, la cerchiamo noi per
+          te; se non la troviamo, te lo diciamo chiaramente.
         </p>
-        <h2>3. Ti chiama l&apos;impresa</h2>
+        <h2>3. Sopralluogo e preventivo</h2>
         <p>
-          Fissa con te il sopralluogo, ti fa il preventivo e decidi tu se procedere, oppure di non accettare. Lavoro, fattura e
-          garanzia sono suoi.
+          Il referente viene a vedere il lavoro, ti fa il preventivo e coordina le imprese specializzate. Decidi tu se procedere,
+          oppure di non accettare. Lavori, fattura e garanzia sono delle imprese che li eseguono.
         </p>
 
         <h2>Chi fa cosa</h2>
         <p>
-          Per te la richiesta è gratuita e non ti obbliga a nulla. {site.name} non esegue lavori, non fa preventivi e non fissa
-          prezzi: sopralluogo, preventivo, contratto, esecuzione, fattura e garanzie sono dell&apos;impresa che ti contatta.
+          Per te la richiesta è gratuita e non ti obbliga a nulla. {site.name} non esegue direttamente i lavori: sopralluogo e
+          preventivo li fa il nostro referente a Messina; esecuzione, fattura e garanzie sono delle imprese che eseguono il lavoro.
         </p>
         <p>
           Vuoi sapere con quali imprese lavoriamo? Leggi <Link href="/come-selezioniamo-i-professionisti/">come selezioniamo le imprese</Link>.
