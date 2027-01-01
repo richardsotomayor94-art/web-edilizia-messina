@@ -86,7 +86,7 @@ export default function CostoBagnoGuide() {
         <h2>Pratiche e bonus</h2>
         <p>
           Se cambi solo finiture e sanitari di norma non serve alcuna pratica: vedi <Link href="/guide/cila-quando-serve/">quando serve la CILA</Link>.
-          Una parte della spesa può essere detraibile quando l&apos;intervento rientra tra quelli agevolati: vedi il <Link href="/guide/bonus-ristrutturazione-2026/">bonus ristrutturazione 2026</Link>.
+          Una parte della spesa può essere detraibile quando l&apos;intervento rientra tra quelli agevolati: vedi il <Link href="/guide/bonus-ristrutturazione/">bonus ristrutturazione 2027</Link>.
         </p>
 
         <h2>Domande frequenti</h2>

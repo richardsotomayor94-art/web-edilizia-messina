@@ -85,6 +85,8 @@ const nextConfig: NextConfig = {
       { source: "/rifacimento-bagno-messina", destination: "/ristrutturazione-bagno-messina/", permanent: true },
       { source: "/pittura-messina", destination: "/imbianchino-messina/", permanent: true },
       { source: "/controsoffitti-messina", destination: "/cartongesso-messina/", permanent: true },
+      // Guida bonus senza anno nell'URL: si aggiorna ogni anno senza cambiare indirizzo (01/01/2027)
+      { source: "/guide/bonus-ristrutturazione-2026", destination: "/guide/bonus-ristrutturazione/", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
     ];
   },

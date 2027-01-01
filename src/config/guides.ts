@@ -46,11 +46,11 @@ export const guides: GuideMeta[] = [
     updated: "2026-12-28",
   },
   {
-    path: "/guide/bonus-ristrutturazione-2026/",
-    title: "Bonus ristrutturazione 2026: aliquote, limiti e novità 2027",
-    excerpt: "Detrazioni per recupero edilizio, ecobonus e bonus mobili nel 2026, con le fonti ufficiali.",
+    path: "/guide/bonus-ristrutturazione/",
+    title: "Bonus ristrutturazione 2027: aliquote, limiti e cosa cambia",
+    excerpt: "Recupero edilizio, ecobonus, sismabonus e mobili dopo la legge di Bilancio 2027, con il testo in Gazzetta Ufficiale.",
     published: "2026-11-08",
-    updated: "2026-11-09",
+    updated: "2027-01-01",
   },
   {
     path: "/guide/cila-quando-serve/",

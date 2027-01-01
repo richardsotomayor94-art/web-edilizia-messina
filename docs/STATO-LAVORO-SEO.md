@@ -41,6 +41,16 @@ Attività programmata settimanale (lunedì mattina, ora di Madrid): clona il rep
 ## Osservato il 28/12/2026
 - Sito: 32 URL della sitemap con 200, `index`, canonical corretto, un solo H1. Nessun errore runtime negli ultimi 7 giorni.
 - Search Console 14-28/12: 545 impressioni, 7 clic (30/11-14/12: 612 e 2). Le pagine con posizione migliore sono le guide; le landing principali restano a pagina 2-5.
-- Bilancio 2027: approvata dalla Camera il 22/12/2026, manca il Senato. Guida bonus da aggiornare solo dopo la Gazzetta Ufficiale (regola).
+- Bilancio 2027: pubblicata il 30/12/2026 (L. 242/2026); guida aggiornata il 01/01/2027 (R10).
 - Attività settimanale: risultava disattivata dal 24/11.
 - In attesa del titolare: PR #5 (testi «unico referente»).
+
+## Osservato il 01/01/2027 (Search Console, ultimi 14 giorni)
+- 27 pagine con impressioni; query locali più vicine alla prima pagina: posa grandi formati (10), posa cappotto termico (12), rifacimento bagno e cucina (16), rifacimento facciate (19), cartongessista (24), impermeabilizzazioni (26).
+- `/guide/` compare ancora per «ristrutturazione casa a messina» (26): da ricontrollare dopo la nuova scansione.
+
+## Metodo settimanale: query reali nel testo
+1. Leggere le query per pagina (campi `query,page,impressions,clicks,position`) e ordinarle per impressioni.
+2. Priorità alle posizioni 8-30 con «Messina» o con intento di richiesta; ignorare query estranee o fai da te.
+3. Controllare se la pagina giusta contiene già la risposta. Se manca, aggiungere una FAQ o un paragrafo utile; se compare la pagina sbagliata, correggere title, H1 e link interni.
+4. Non toccare di nuovo la stessa pagina prima di 3-4 settimane, per poter leggere l'effetto.

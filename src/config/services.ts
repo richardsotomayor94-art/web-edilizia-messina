@@ -93,7 +93,7 @@ export const servicePages: ServicePage[] = [
     title: "Ristrutturazione casa a Messina: preventivi",
     metaDescription:
       "Ristrutturazione di casa o appartamento a Messina, anche chiavi in mano: richiesta gratuita, un'impresa edile locale con partita IVA e fattura.",
-    h1: "Ristrutturazioni a Messina: case e appartamenti, anche chiavi in mano",
+    h1: "Ristrutturazione casa e appartamenti a Messina, anche chiavi in mano",
     lead:
       "Che si tratti di rinnovare un appartamento anni '60, di una ristrutturazione chiavi in mano o di un intervento su più ambienti, ci racconti il progetto una volta sola e ti mettiamo in contatto con un'impresa edile della zona, specializzata in ristrutturazioni, che ti chiama per il sopralluogo.",
     answer:
@@ -173,6 +173,10 @@ export const servicePages: ServicePage[] = [
         a: "Prima di iniziare va data notizia dei lavori all'amministratore, che ne riferisce all'assemblea (art. 1122 del Codice civile), e non si possono eseguire opere che danneggino le parti comuni o pregiudichino stabilità, sicurezza o decoro dell'edificio. Orari dei lavori rumorosi, uso dell'ascensore e deposito dei materiali dipendono dal regolamento di condominio: chiedilo all'amministratore.",
       },
       {
+        q: "Cosa comprende la ristrutturazione completa della casa?",
+        a: "Di norma demolizioni, impianti, massetti, pavimenti, bagno, cucina, intonaci, pittura e serramenti, più pratiche e smaltimento. Non è un elenco fisso: due preventivi per la «ristrutturazione completa» possono comprendere cose diverse, quindi confrontali voce per voce. Per un appartamento in condominio vanno considerati anche accesso, ascensore e orari.",
+      },
+      {
         q: "Meglio un'unica ditta o artigiani separati?",
         a: "Un'unica ditta, anche chiavi in mano, semplifica coordinamento e responsabilità, ma va scritto cosa include. Con artigiani separati scegli ciascuno, però il coordinamento dei tempi resta a te o a un direttore lavori. Nella richiesta puoi indicare quale formula preferisci.",
       },
@@ -181,7 +185,7 @@ export const servicePages: ServicePage[] = [
         a: "Lo stato reale di impianti, scarichi, massetti e solai, che spesso emerge solo al sopralluogo o a demolizioni avviate. Se gli impianti non hanno la dichiarazione di conformità, valuta con l'impiantista se rifarli. Se trovi materiali sospetti, come vecchie canne fumarie o serbatoi in fibrocemento, fermati e fai verificare da un tecnico.",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2027-01-01",
     sources: [
       { label: "Codice civile, art. 1122", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1122" },
       { label: "DPR 380/2001, Testo unico dell'edilizia", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380" },
@@ -268,7 +272,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Rifare il bagno rientra nel bonus ristrutturazione?",
-        a: "In una singola abitazione la detrazione riguarda di norma la manutenzione straordinaria: sostituire solo piastrelle e sanitari è in genere manutenzione ordinaria e da sola non basta, mentre il rifacimento degli impianti o della distribuzione può rientrare. Aliquote e requisiti cambiano: leggi la [guida sui bonus](/guide/bonus-ristrutturazione-2026/) e verifica con il commercialista.",
+        a: "In una singola abitazione la detrazione riguarda di norma la manutenzione straordinaria: sostituire solo piastrelle e sanitari è in genere manutenzione ordinaria e da sola non basta, mentre il rifacimento degli impianti o della distribuzione può rientrare. Aliquote e requisiti cambiano: leggi la [guida sui bonus](/guide/bonus-ristrutturazione/) e verifica con il commercialista.",
       },
       {
         q: "Si può sostituire la vasca con la doccia senza opere murarie?",
@@ -283,7 +287,7 @@ export const servicePages: ServicePage[] = [
     ],
     related: ["impianti", "pavimenti", "ristrutturazioni"],
     guide: "/guide/costo-rifacimento-bagno-messina/",
-    moreGuides: ["/guide/bonus-ristrutturazione-2026/", SCEGLIERE],
+    moreGuides: ["/guide/bonus-ristrutturazione/", SCEGLIERE],
   },
   {
     id: "cucina",
@@ -349,7 +353,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "La ristrutturazione della cucina dà diritto al bonus mobili?",
-        a: "Il bonus mobili spetta solo se collegato a un intervento di recupero edilizio sull'immobile, non per il solo acquisto della cucina. Requisiti, importi e scadenze sono nella nostra [guida sui bonus](/guide/bonus-ristrutturazione-2026/), con le fonti ufficiali.",
+        a: "Il bonus mobili spetta solo se collegato a un intervento di recupero edilizio sull'immobile, non per il solo acquisto della cucina. Requisiti, importi e scadenze sono nella nostra [guida sui bonus](/guide/bonus-ristrutturazione/), con le fonti ufficiali.",
       },
       {
         q: "Per il piano a induzione serve più potenza elettrica?",
@@ -367,7 +371,7 @@ export const servicePages: ServicePage[] = [
       { label: "Agenzia delle Entrate, guida alle ristrutturazioni", href: "https://www.agenziaentrate.gov.it/portale/documents/d/guest/ristrutturazioni_edilizie_le_agevolazioni_fiscali-1" },
     ],
     related: ["impianti", "ristrutturazioni", "pavimenti"],
-    guide: "/guide/bonus-ristrutturazione-2026/",
+    guide: "/guide/bonus-ristrutturazione/",
     moreGuides: [SCEGLIERE],
   },
   {
@@ -377,7 +381,7 @@ export const servicePages: ServicePage[] = [
     navLabel: "Cartongesso",
     cardTitle: "Cartongesso",
     cardText: "Pareti divisorie, controsoffitti, velette, librerie e isolamento interno.",
-    title: "Cartongesso e controsoffitti a Messina",
+    title: "Cartongesso a Messina: cartongessista locale",
     metaDescription:
       "Pareti in cartongesso, controsoffitti con faretti LED, velette e contropareti isolanti a Messina. Richiesta gratuita, un cartongessista locale con fattura.",
     h1: "Cartongessista a Messina: pareti, controsoffitti e contropareti",
@@ -427,6 +431,10 @@ export const servicePages: ServicePage[] = [
         a: "Cartongessisti e imprese di finiture specializzate. Con una richiesta sul nostro sito descrivi il lavoro (metri quadri, tipo di parete o controsoffitto) e ti mettiamo in contatto con un'impresa locale specializzata.",
       },
       {
+        q: "Cosa fa un cartongessista?",
+        a: "Monta la struttura metallica, fissa le lastre e stucca i giunti per realizzare pareti, contropareti, controsoffitti, velette, gole per la luce e librerie su misura. Può anche inserire l'isolante nell'intercapedine. Pittura, parte elettrica e faretti sono spesso lavorazioni separate: chiedi che il preventivo dica chi le fa.",
+      },
+      {
         q: "Quanto costa il cartongesso al metro quadro?",
         a: "Il prezzo al metro quadro varia molto in base a tipo di lastra, isolamento, altezza, dettagli e finitura. Per un confronto corretto chiedi preventivi che specifichino questi elementi voce per voce.",
       },
@@ -443,7 +451,7 @@ export const servicePages: ServicePage[] = [
         a: "Sì, se lo si prevede: per pensili, mobili sospesi, sanitari o TV si inseriscono rinforzi nella struttura prima di chiudere le lastre e si usano tasselli adatti. Indica nella richiesta cosa vuoi appendere.",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2027-01-01",
     sources: [
       { label: "DPR 380/2001, Testo unico dell'edilizia", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380" },
       { label: "L.R. Sicilia 16/2016, testo coordinato", href: "https://www.regione.sicilia.it/system/files/2025-04/lr%2016_2016%20agg%2028%20feb%202025.pdf" },
@@ -595,6 +603,14 @@ export const servicePages: ServicePage[] = [
         a: "Di solito sì: le tracce nei muri si aprono una sola volta, prima di intonaci, pavimenti e pittura, riducendo costi e disagi.",
       },
       {
+        q: "Si può rifare l'impianto elettrico senza rompere i muri?",
+        a: "A volte sì, almeno in parte. Se i tubi esistenti sono in buono stato e abbastanza larghi si possono sfilare i vecchi cavi e infilare i nuovi; altrimenti si passa con canaline a vista, battiscopa attrezzati, controsoffitti o contropareti in [cartongesso](/cartongesso-messina/). Lo decide l'elettricista dopo aver verificato tubi, scatole e quadro: anche senza tracce l'impianto deve essere a norma e avere la dichiarazione di conformità.",
+      },
+      {
+        q: "Cerco un elettricista a Messina: posso usare questa richiesta?",
+        a: "Sì, per lavori programmati come rifare o ampliare l'impianto, cambiare il quadro o aggiungere linee e prese. Indica quanti ambienti sono coinvolti e se la casa è abitata. Per un guasto urgente serve invece un pronto intervento.",
+      },
+      {
         q: "Il servizio copre anche i guasti urgenti?",
         a: "No, questo servizio è pensato per lavori programmati. Per un guasto urgente o una fuga di gas contatta subito un tecnico di pronto intervento o il numero di emergenza del tuo fornitore.",
       },
@@ -607,7 +623,7 @@ export const servicePages: ServicePage[] = [
         a: "Per gli impianti realizzati prima dell'entrata in vigore del DM 37/2008, se la dichiarazione di conformità non esiste o non è reperibile può essere sostituita da una dichiarazione di rispondenza, redatta dopo sopralluogo e accertamenti da un professionista con i requisiti previsti (art. 7, comma 6). Se l'impianto non è a norma, va adeguato da un'impresa abilitata.",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2027-01-01",
     sources: [
       { label: "DM 37/2008, impianti negli edifici", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.sviluppo.economico:decreto:2008-01-22;37" },
       { label: "L.R. Sicilia 16/2016, testo coordinato", href: "https://www.regione.sicilia.it/system/files/2025-04/lr%2016_2016%20agg%2028%20feb%202025.pdf" },
@@ -707,10 +723,10 @@ export const servicePages: ServicePage[] = [
     navLabel: "Facciate",
     cardTitle: "Facciate",
     cardText: "Ripristino di intonaci e balconi, tinteggiatura e ponteggi, per palazzi e condomini.",
-    title: "Rifacimento facciata a Messina: preventivi",
+    title: "Rifacimento facciate a Messina: preventivi",
     metaDescription:
       "Rifacimento facciata a Messina, in condominio o casa privata: intonaci, frontalini e tinteggiatura. Come decide l'assemblea. Richiesta gratuita.",
-    h1: "Rifacimento facciata a Messina: intonaci, balconi e condomini",
+    h1: "Rifacimento facciate a Messina: intonaci, balconi e condomini",
     lead:
       "Quando l'intonaco si stacca o i frontalini dei balconi si sfaldano, rifare la facciata riguarda sicurezza, decoro e spese condominiali. Descrivi la situazione: ti mettiamo in contatto con un'impresa della zona che lavora in quota con i propri ponteggi.",
     answer:
@@ -769,8 +785,8 @@ export const servicePages: ServicePage[] = [
         a: "Non esiste un prezzo unico: dipende da metri quadri, altezza, ponteggio, stato di intonaci e balconi e ciclo di finitura. Per un importo affidabile servono un sopralluogo e un preventivo scritto voce per voce.",
       },
       {
-        q: "Il rifacimento della facciata si può detrarre nel 2026?",
-        a: "Il bonus facciate è terminato con le spese sostenute fino al 2022. Resta il bonus ristrutturazione: sulle parti comuni del condominio può riguardare anche la manutenzione ordinaria, come la tinteggiatura; su una casa singola serve di norma un intervento di manutenzione straordinaria. Verifica con il commercialista e leggi la [guida sui bonus](/guide/bonus-ristrutturazione-2026/).",
+        q: "Il rifacimento della facciata si può detrarre nel 2027?",
+        a: "Il bonus facciate è terminato con le spese sostenute fino al 2022. Resta il bonus ristrutturazione: sulle parti comuni del condominio può riguardare anche la manutenzione ordinaria, come la tinteggiatura; su una casa singola serve di norma un intervento di manutenzione straordinaria. Verifica con il commercialista e leggi la [guida sui bonus](/guide/bonus-ristrutturazione/).",
       },
       {
         q: "Serve un permesso per rifare la facciata?",
@@ -785,7 +801,7 @@ export const servicePages: ServicePage[] = [
         a: "L'assemblea, di solito confrontando preventivi raccolti dall'amministratore sulla stessa descrizione dei lavori. Con la nostra richiesta puoi avere il preventivo di un'impresa specializzata in facciate da portare in assemblea: la decisione resta del condominio.",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2027-01-01",
     sources: [
       { label: "Codice civile, art. 1136", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1136" },
       { label: "L.R. Sicilia 16/2016, testo coordinato", href: "https://www.regione.sicilia.it/system/files/2025-04/lr%2016_2016%20agg%2028%20feb%202025.pdf" },
@@ -793,7 +809,7 @@ export const servicePages: ServicePage[] = [
     ],
     related: ["impermeabilizzazione", "restauro-tecnico", "cappotto", "imbianchino"],
     guide: SCEGLIERE,
-    moreGuides: ["/guide/lavori-casa-messina-verifiche-zona/", "/guide/bonus-ristrutturazione-2026/"],
+    moreGuides: ["/guide/lavori-casa-messina-verifiche-zona/", "/guide/bonus-ristrutturazione/"],
   },
   {
     id: "impermeabilizzazione",
@@ -802,10 +818,10 @@ export const servicePages: ServicePage[] = [
     navLabel: "Terrazzi",
     cardTitle: "Impermeabilizzazioni",
     cardText: "Terrazzi, balconi e lastrici solari: ricerca della causa e rifacimento delle impermeabilizzazioni.",
-    title: "Impermeabilizzazione terrazzo a Messina",
+    title: "Impermeabilizzazioni a Messina: terrazzi",
     metaDescription:
       "Infiltrazioni dal terrazzo a Messina? Cause, impermeabilizzazione sopra le piastrelle o rifacimento, chi paga in condominio. Richiesta gratuita.",
-    h1: "Impermeabilizzazione di terrazzi e balconi a Messina: cause e soluzioni",
+    h1: "Impermeabilizzazioni a Messina: terrazzi, balconi e lastrici solari",
     lead:
       "Una macchia sul soffitto del piano di sotto spesso arriva da un terrazzo. Prima di rifare tutto va capito da dove passa l'acqua. Descrivi il problema, anche con qualche foto, e ti mettiamo in contatto con un'impresa della zona specializzata in quel lavoro.",
     answer:
@@ -856,6 +872,10 @@ export const servicePages: ServicePage[] = [
         a: "Non esiste un prezzo unico: dipende da metri quadri, demolizioni, sistema scelto, pendenze e accessi. Un preventivo affidabile richiede un sopralluogo e l'individuazione della causa.",
       },
       {
+        q: "Quali impermeabilizzazioni si possono fare su terrazzi, balconi e lastrici solari?",
+        a: "Le più comuni sono le guaine bituminose, le malte cementizie elastiche sotto le piastrelle, le membrane liquide e le resine, i manti sintetici. La scelta dipende da come si usa la superficie, dalle pendenze, dagli strati già presenti e da quanto spessore c'è sotto le soglie: per questo si decide dopo il sopralluogo.",
+      },
+      {
         q: "Si può impermeabilizzare sopra le piastrelle, anche con un trasparente?",
         a: "A volte sì: esistono prodotti, anche trasparenti, che si applicano sul pavimento esistente. Funzionano se le piastrelle sono ben ancorate, le pendenze corrette e l'acqua entra da fughe o punti individuati. Non risolvono problemi di soglie, risvolti, scarichi o massetto degradato.",
       },
@@ -872,7 +892,7 @@ export const servicePages: ServicePage[] = [
         a: "Dipende dalla polizza. Chiedi all'amministratore se il condominio ha una polizza globale fabbricati e leggi le condizioni su danni da acqua, infiltrazioni e ricerca del guasto: alcune le escludono o le limitano.",
       },
     ],
-    updated: "2026-11-14",
+    updated: "2027-01-01",
     sources: [
       { label: "Codice civile, art. 1126", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1126" },
       { label: "L.R. Sicilia 16/2016, testo coordinato", href: "https://www.regione.sicilia.it/system/files/2025-04/lr%2016_2016%20agg%2028%20feb%202025.pdf" },
@@ -888,7 +908,7 @@ export const servicePages: ServicePage[] = [
     navLabel: "Cappotto",
     cardTitle: "Cappotto termico",
     cardText: "Isolamento esterno, interno o in intercapedine per case e condomini, con le verifiche da fare prima.",
-    title: "Cappotto termico e isolamento a Messina",
+    title: "Posa cappotto termico a Messina: preventivi",
     metaDescription:
       "Cappotto termico a Messina, esterno o interno, per case e condomini: quando conviene, cosa chiedere nel preventivo e in assemblea. Richiesta gratuita.",
     h1: "Cappotto termico a Messina: esterno, interno e in condominio",
@@ -944,6 +964,10 @@ export const servicePages: ServicePage[] = [
         a: "Prima si controllano e si preparano le pareti, poi si incollano i pannelli e si fissano con i tasselli quando il sistema li prevede. Seguono la rasatura armata con la rete, la cura di spigoli, davanzali e zoccolatura e la finitura colorata. Le fasi hanno tempi di asciugatura da rispettare e dipendono dal meteo: chiedi un cronoprogramma scritto.",
       },
       {
+        q: "A cosa serve la rasatura del cappotto esterno?",
+        a: "La rasatura armata copre i pannelli con una malta in cui si annega una rete in fibra di vetro: protegge l'isolante dagli urti e dall'acqua e riduce il rischio di crepe. Sopra va la finitura colorata. Crepe, rigonfiamenti o rete a vista su un cappotto esistente vanno controllati prima di ridipingere.",
+      },
+      {
         q: "Meglio cappotto interno o esterno?",
         a: "L'esterno di solito funziona meglio perché avvolge anche pilastri e travi senza togliere spazio, ma richiede ponteggio e, in condominio, l'assemblea. L'interno è utile quando la facciata non si può toccare o si interviene in un solo appartamento, con attenzione alla condensa.",
       },
@@ -957,10 +981,10 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Si può detrarre il cappotto termico?",
-        a: "Gli interventi di isolamento possono rientrare nelle detrazioni per il recupero edilizio e il risparmio energetico, con requisiti e aliquote che cambiano nel tempo. Leggi la nostra [guida sui bonus](/guide/bonus-ristrutturazione-2026/) e verifica con il commercialista prima di firmare.",
+        a: "Gli interventi di isolamento possono rientrare nelle detrazioni per il recupero edilizio e il risparmio energetico, con requisiti e aliquote che cambiano nel tempo. Leggi la nostra [guida sui bonus](/guide/bonus-ristrutturazione/) e verifica con il commercialista prima di firmare.",
       },
     ],
-    updated: "2026-12-28",
+    updated: "2027-01-01",
     sources: [
       { label: "Codice civile, art. 1120", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1120" },
       { label: "DPR 412/1993, zone climatiche", href: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1993-08-26;412" },
@@ -968,7 +992,7 @@ export const servicePages: ServicePage[] = [
     ],
     related: ["facciate", "imbianchino", "cartongesso"],
     guide: SCEGLIERE,
-    moreGuides: ["/guide/bonus-ristrutturazione-2026/", "/guide/lavori-casa-messina-verifiche-zona/"],
+    moreGuides: ["/guide/bonus-ristrutturazione/", "/guide/lavori-casa-messina-verifiche-zona/"],
   },
 ];
 

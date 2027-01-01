@@ -117,6 +117,10 @@ const basePages: ServicePage[] = [
         a: "Non c'è un prezzo unico: dipende da materiale, dimensioni, stato, tipo di sepoltura e da cosa va fatto oltre alla pulizia. Con qualche foto il professionista può darti una prima indicazione; il preventivo arriva dopo averla vista.",
       },
       {
+        q: "Si può chiedere la manutenzione di una tomba a Messina?",
+        a: "Sì: nella richiesta indica se ti serve un intervento unico, come pulizia, lettere da rifissare o stuccature, oppure un controllo periodico. Scrivi il cimitero e il tipo di sepoltura e allega qualche foto: il professionista ti dice cosa può fare, con quale frequenza e quali regole del cimitero vanno rispettate.",
+      },
+      {
         q: "Si può pulire il marmo con prodotti acidi o anticalcare?",
         a: "Meglio di no: i prodotti acidi sciolgono il carbonato del marmo e lo opacizzano. Si parte dal metodo più delicato, di solito acqua e detergenti neutri, provando prima su una zona poco visibile.",
       },
@@ -141,7 +145,7 @@ const basePages: ServicePage[] = [
         a: "Un professionista locale, con partita IVA e fattura, che fa proprio quel tipo di lavoro: noi non eseguiamo direttamente i lavori; sopralluogo e preventivo li fa il nostro referente a Messina. Distinguiamo chi lavora il marmo da chi lavora il legno, così la richiesta arriva alla persona giusta.",
       },
     ],
-    updated: "2026-11-15",
+    updated: "2027-01-01",
     sources: [
       { label: "D.Lgs 42/2004, Codice dei beni culturali", href: D_LGS_42 },
       { label: "DPR 285/1990, Regolamento di polizia mortuaria", href: DPR_285 },

@@ -67,7 +67,7 @@ export default function DaDoveIniziareGuide() {
         <p>
           Controlla visura, DURC e, per gli impianti, l&apos;abilitazione. Fissa in un contratto lavori, tempi e pagamenti. Trovi la lista
           completa in <Link href="/guide/come-scegliere-impresa-edile-messina/">come scegliere un&apos;impresa edile a Messina</Link>. Prima di
-          pagare verifica anche le condizioni del <Link href="/guide/bonus-ristrutturazione-2026/">bonus ristrutturazione</Link>.
+          pagare verifica anche le condizioni del <Link href="/guide/bonus-ristrutturazione/">bonus ristrutturazione</Link>.
         </p>
 
         <ProseBreak img={material.ristrutturazioneGrezzo} insight="Rompere una volta sola: l'ordine dei lavori vale quanto i lavori." />
