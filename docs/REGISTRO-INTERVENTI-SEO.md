@@ -50,3 +50,11 @@ Regola del titolare registrata nei documenti; piano contenuti aggiornato (guide 
 - Barra mobile: «Chiama», «WhatsApp» e «Preventivo» con testo. Telefono e WhatsApp anche in `/preventivo/`.
 - In GA4 `quote_step` ora ha i passi `service`, `work`, `contact`: non confrontare con i numeri precedenti.
 - Verificato: `vitest` 237/237, `eslint` 0 errori, percorso mobile completo in locale con invio simulato.
+
+## R10 · 01/01/2027 · Query reali nelle pagine e guida bonus 2027
+
+- Metodo (consigliato dal titolare, due video): per ogni pagina si prendono le query di Search Console ordinate per impressioni, con la posizione, e si cerca nel testo il punto in cui rispondere. Solo query pertinenti e con una risposta utile: nessun elenco di parole chiave.
+- Title e H1 allineati alle query: ristrutturazione casa e appartamenti, rifacimento facciate, impermeabilizzazioni, cartongessista, posa cappotto termico.
+- FAQ nuove: ristrutturazione completa della casa; impianto elettrico senza rompere i muri; elettricista a Messina; cosa fa un cartongessista; quali impermeabilizzazioni; rasatura del cappotto; manutenzione delle tombe.
+- Guida bonus: aggiornata alla L. 30/12/2026 n. 242 (G.U. n. 302, S.O. 48), art. 1 commi 19 e 20, letta nel PDF della Gazzetta. URL senza anno `/guide/bonus-ristrutturazione/`, con 301 dalla versione 2026 (0 impressioni nel periodo).
+- Verificato: `vitest` 238/238, `eslint` 0 errori.

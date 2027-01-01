@@ -48,7 +48,7 @@ export default function CilaGuide() {
       <h2>Perché conviene non improvvisare</h2>
       <ul>
         <li>Una pratica mancante può comportare sanzioni e problemi in caso di vendita dell&apos;immobile.</li>
-        <li>Il titolo corretto è spesso un requisito per accedere alle detrazioni fiscali (vedi <Link href="/guide/bonus-ristrutturazione-2026/">bonus 2026</Link>).</li>
+        <li>Il titolo corretto è spesso un requisito per accedere alle detrazioni fiscali (vedi <Link href="/guide/bonus-ristrutturazione/">bonus ristrutturazione 2027</Link>).</li>
         <li>Il Comune di Messina è in zona sismica 1: qualsiasi intervento sulle strutture richiede progettazione e verifiche specifiche. Vedi <Link href="/guide/lavori-casa-messina-verifiche-zona/">cosa controllare zona per zona</Link>.</li>
       </ul>
 

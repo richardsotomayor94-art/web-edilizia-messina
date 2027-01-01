@@ -71,7 +71,7 @@ export default function ScegliereImpresaGuide() {
           <li>Prezzo molto più basso degli altri senza una spiegazione voce per voce.</li>
         </ul>
         <p>
-          Se paghi con le modalità richieste per le detrazioni, conserva bonifici e fatture: vedi <Link href="/guide/bonus-ristrutturazione-2026/">bonus ristrutturazione 2026</Link>.
+          Se paghi con le modalità richieste per le detrazioni, conserva bonifici e fatture: vedi <Link href="/guide/bonus-ristrutturazione/">bonus ristrutturazione 2027</Link>.
         </p>
         <p className="text-sm">Informazioni di carattere generale: non sostituiscono il parere di un tecnico o di un legale.</p>
 

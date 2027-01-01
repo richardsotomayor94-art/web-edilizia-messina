@@ -72,7 +72,7 @@ export default function CostoGuide() {
         <h2>Bonus fiscali</h2>
         <p>
           Una parte della spesa può essere detraibile se l&apos;intervento rientra tra quelli agevolati. Vedi la guida{" "}
-          <Link href="/guide/bonus-ristrutturazione-2026/">bonus ristrutturazione 2026</Link>.
+          <Link href="/guide/bonus-ristrutturazione/">bonus ristrutturazione 2027</Link>.
         </p>
 
         <h2>Domande frequenti</h2>
